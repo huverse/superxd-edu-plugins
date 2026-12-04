@@ -1,0 +1,50 @@
+name: 投稿检查
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    name: 投稿检查
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: 取得固定工具
+        run: |
+          source scripts/tools.sh
+          python3 -I -c 'import re; print("FLUTTER_VERSION="+re.search(r"flutter-version: .([^\x27]+)",open(".tools/SuperXD/.github/workflows/ci.yml").read()).group(1))' >> "$GITHUB_ENV"
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+      - name: 安装工具依赖
+        env:
+          PUB_HOSTED_URL: https://pub.dev
+        run: |
+          (cd .tools/SuperXD && flutter pub get --enforce-lockfile)
+          npm ci --prefix .tools/SuperXD/server --ignore-scripts
+          bash scripts/icu.sh
+          echo "$PWD/.tools/icu/bin" >> "$GITHUB_PATH"
+      - name: 读取公开的上次目录
+        run: |
+          source scripts/tools.sh
+          mkdir -p build
+          result=0
+          run_tool edu_stage.dart fetch https://huverse.github.io/superxd-edu-plugins/edu/catalog.json "$PWD/build/previous.json" || result=$?
+          [[ $result == 0 || $result == 3 ]]
+      - name: 校验全部投稿和模板
+        run: |
+          if [[ -f build/previous.json ]]; then bash scripts/check.sh build/previous.json; else bash scripts/check.sh; fi
+          python3 tests/rejections.py

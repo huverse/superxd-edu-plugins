@@ -1,0 +1,90 @@
+name: 发布教务目录
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: edu-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    name: 签名与发布
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    environment:
+      name: publish
+      url: ${{ steps.pages.outputs.page_url }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    env:
+      RELAY_URL: ${{ secrets.RELAY_URL }}
+      RELAY_SSH_TARGET: ${{ secrets.RELAY_SSH_TARGET }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: 取得固定工具
+        run: |
+          source scripts/tools.sh
+          python3 -I -c 'import re; print("FLUTTER_VERSION="+re.search(r"flutter-version: .([^\x27]+)",open(".tools/SuperXD/.github/workflows/ci.yml").read()).group(1))' >> "$GITHUB_ENV"
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+      - name: 依赖与投稿自检
+        env:
+          PUB_HOSTED_URL: https://pub.dev
+        run: |
+          (cd .tools/SuperXD && flutter pub get --enforce-lockfile)
+          npm ci --prefix .tools/SuperXD/server --ignore-scripts
+          bash scripts/icu.sh
+          echo "$PWD/.tools/icu/bin" >> "$GITHUB_PATH"
+      - name: 签名准备
+        id: prepare
+        env:
+          EDU_SIGNING_KEY: ${{ secrets.EDU_SIGNING_KEY }}
+        run: |
+          set -euo pipefail
+          umask 077
+          key="$RUNNER_TEMP/edu-signing.pem"
+          trap 'rm -f "$key"' EXIT
+          printf '%s\n' "$EDU_SIGNING_KEY" > "$key"
+          SIGNING_KEY_FILE="$key" bash scripts/publish.sh prepare
+          if [[ -f build/publish/skip ]]; then echo 'skip=true' >> "$GITHUB_OUTPUT"; fi
+      - name: 准备受限传输
+        if: steps.prepare.outputs.skip != 'true'
+        env:
+          RELAY_SSH_KEY: ${{ secrets.RELAY_SSH_KEY }}
+          RELAY_KNOWN_HOSTS: ${{ secrets.RELAY_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -p ~/.ssh
+          printf '%s\n' "$RELAY_SSH_KEY" > ~/.ssh/edu
+          printf '%s\n' "$RELAY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          echo "RSYNC_RSH=ssh -i $HOME/.ssh/edu -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=30 -o ServerAliveInterval=30" >> "$GITHUB_ENV"
+      - name: 先包后目录传中转
+        if: steps.prepare.outputs.skip != 'true'
+        run: bash scripts/publish.sh relay
+      - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
+        if: steps.prepare.outputs.skip != 'true'
+        with:
+          path: build/publish/site
+      - uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
+        id: pages
+        if: steps.prepare.outputs.skip != 'true'
+      - name: 公网核对与清理
+        if: steps.prepare.outputs.skip != 'true'
+        run: |
+          bash scripts/publish.sh verify
+          bash scripts/publish.sh prune
+      - name: 清除临时密钥
+        if: always()
+        run: rm -f ~/.ssh/edu "$RUNNER_TEMP/edu-signing.pem"
