@@ -1,0 +1,232 @@
+{
+  "format": 1,
+  "scenarios": [
+    {
+      "school": {
+        "name": "合成学院",
+        "origin": "https://school.example",
+        "options": {}
+      },
+      "calls": [
+        {
+          "method": "login",
+          "input": {
+            "account": "synthetic",
+            "password": "synthetic",
+            "captcha": ""
+          },
+          "expect": {
+            "status": "ok",
+            "loginId": "synthetic",
+            "terms": [
+              {
+                "id": "2026-0",
+                "name": "合成学期",
+                "year": "2026"
+              }
+            ]
+          }
+        },
+        {
+          "method": "refreshCaptcha",
+          "input": {},
+          "expect": {
+            "imageBase64": "AQID",
+            "contentType": "image/png"
+          }
+        },
+        {
+          "method": "profile",
+          "input": {},
+          "expect": {
+            "loginId": "synthetic"
+          }
+        },
+        {
+          "method": "terms",
+          "input": {},
+          "expect": {
+            "terms": [
+              {
+                "id": "2026-0",
+                "name": "合成学期",
+                "year": "2026"
+              }
+            ],
+            "currentTermId": "2026-0"
+          }
+        },
+        {
+          "method": "schedule",
+          "input": {
+            "term": {
+              "id": "2026-0",
+              "name": "合成学期",
+              "year": "2026"
+            }
+          },
+          "expect": {
+            "empty": false,
+            "courses": [
+              {
+                "code": "synthetic",
+                "name": "合成课程",
+                "sectionId": "synthetic",
+                "teacher": "合成教师",
+                "meetings": [
+                  {
+                    "weekday": 1,
+                    "periodStart": 1,
+                    "periodEnd": 2,
+                    "weeks": [
+                      1,
+                      2
+                    ],
+                    "place": "合成教室"
+                  }
+                ]
+              }
+            ],
+            "student": {
+              "loginId": "synthetic"
+            }
+          }
+        },
+        {
+          "method": "bells",
+          "input": {
+            "term": {
+              "id": "2026-0",
+              "name": "合成学期",
+              "year": "2026"
+            }
+          },
+          "expect": {
+            "empty": false,
+            "periods": [
+              {
+                "period": 1,
+                "dayPart": "morning",
+                "start": "08:00",
+                "end": "08:45"
+              }
+            ]
+          }
+        },
+        {
+          "method": "grades",
+          "input": {
+            "term": {
+              "id": "2026-0",
+              "name": "合成学期",
+              "year": "2026"
+            }
+          },
+          "expect": {
+            "effective": {
+              "empty": false,
+              "header": {
+                "loginId": "synthetic",
+                "termId": "2026-0"
+              },
+              "courses": [
+                {
+                  "code": "synthetic",
+                  "name": "合成课程",
+                  "credit": 2,
+                  "score": 90
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://school.example/api/login",
+          "body": "{\"account\":\"synthetic\",\"password\":\"synthetic\",\"captcha\":\"\"}",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\"status\":\"ok\",\"loginId\":\"synthetic\",\"terms\":[{\"id\":\"2026-0\",\"name\":\"合成学期\",\"year\":\"2026\"}]}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://school.example/api/captcha",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\"imageBase64\":\"AQID\",\"contentType\":\"image/png\"}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://school.example/api/profile",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\"loginId\":\"synthetic\"}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://school.example/api/terms",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\"terms\":[{\"id\":\"2026-0\",\"name\":\"合成学期\",\"year\":\"2026\"}],\"currentTermId\":\"2026-0\"}"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://school.example/api/schedule",
+          "body": "{\"term\":{\"id\":\"2026-0\",\"name\":\"合成学期\",\"year\":\"2026\"}}",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\"empty\":false,\"courses\":[{\"code\":\"synthetic\",\"name\":\"合成课程\",\"sectionId\":\"synthetic\",\"teacher\":\"合成教师\",\"meetings\":[{\"weekday\":1,\"periodStart\":1,\"periodEnd\":2,\"weeks\":[1,2],\"place\":\"合成教室\"}]}],\"student\":{\"loginId\":\"synthetic\"}}"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://school.example/api/bells",
+          "body": "{\"term\":{\"id\":\"2026-0\",\"name\":\"合成学期\",\"year\":\"2026\"}}",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\"empty\":false,\"periods\":[{\"period\":1,\"dayPart\":\"morning\",\"start\":\"08:00\",\"end\":\"08:45\"}]}"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://school.example/api/grades",
+          "body": "{\"term\":{\"id\":\"2026-0\",\"name\":\"合成学期\",\"year\":\"2026\"}}",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\"effective\":{\"empty\":false,\"header\":{\"loginId\":\"synthetic\",\"termId\":\"2026-0\"},\"courses\":[{\"code\":\"synthetic\",\"name\":\"合成课程\",\"credit\":2,\"score\":90}]}}"
+          }
+        }
+      ]
+    }
+  ]
+}

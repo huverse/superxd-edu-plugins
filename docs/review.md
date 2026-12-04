@@ -1,0 +1,20 @@
+# 投稿与审核
+
+PR 必需作业为「投稿检查」，使用 pull_request，权限只有 contents: read，无发布环境和机密。本机命令为 bash scripts/check.sh；已有发布目录时，将下载后的目录路径作为参数。CI 从公开 Pages 读取上一份签名目录。
+
+# 自动拒绝规则
+
+- 清单未知字段、许可不在名单、apiVersion 不兼容、minAppBuild 高于工具所钉主仓库构建号、包或解压体积超限、文件范围异常、链接均拒绝。
+- 运行器执行清单全部能力，每种至少有一个成功场景。必须匹配请求方法、地址和正文，不能漏请求或留多余样本。返回数据经宿主契约校验。
+- TypeScript AST 扫描静态地址、路径和 sxd.http.request。支持字符串常量、常量引用及加法拼接。每个请求的 url、method、purpose 必须静态可判定。动态路径需要拆成可审核的明确请求。每个声明学校和自填示例地址都要落在 network 范围内。
+- eval、Function、WebAssembly、动态 import、require、fetch、XMLHttpRequest、constructor 逃逸直接拒绝。连续编码字符串达到 512 字符、连续十六进制/Unicode 转义达到 16 个直接拒绝。
+- 样本中形似中国大陆手机号或18位身份证号的串直接拒绝。JSON 身份字段 name、teacher、className、loginId、account、password 只接受带 synthetic、example、合成、示例、同学甲乙、教师甲乙的合成标识。body 中可解析的 JSON 与 base64 响应正文也扫描。数字扫描可能误报，请改写合成值。
+- schools.json 的字段和 options 用主仓库同一解析器检查，与上一份目录对照时学校 id/origin 不能变化，插件新版不得删原学校。tests/rejections.py 的变异样例证明拒绝原因。
+
+# 维护者合并前
+
+1. 阅读源码、清单和样本，核对维护者昵称、许可、学校官方来源与最小路径范围。
+2. 检查凭据、Cookie 和 session 流向，不能记录密码或将凭据转发给无关服务。
+3. 核对空页、限流、登录失效的明确语义，查看样本预期是否掩盖解析失败。确认没有自行计算成绩合计。
+4. 自动检查不能证明上游可用或排除所有混淆。真实学校验证要另有明确授权，公开只写脱敏结论。
+5. 主分支合并即授予签名发布资格。审核 workflow、scripts、superxd.commit 和类型声明的修改，固定工具提交必须属于主仓库 main。只允许 squash。
