@@ -7,9 +7,9 @@
 3. publish 环境添加五个 Secrets。
 - EDU_SIGNING_KEY，维护者本机 ~/.local/share/superxd-signing/content_signing_eduplugin.pem 的完整内容，公钥已在 SuperXD 的 eduplugin-2026-12 受信表登记。
 - RELAY_URL，中转 HTTPS 基址，不带结尾斜杠。
-- RELAY_SSH_TARGET，专用用户@主机，可用 SSH 配置给出端口。脚本的远端目录从 edu/ 的受限根开始。
+- RELAY_SSH_TARGET，专用用户@主机，使用 SSH 默认端口。脚本的远端目录从 edu/ 的受限根开始。
 - RELAY_SSH_KEY，下一步专用传输私钥的完整内容。
-- RELAY_KNOWN_HOSTS，经维护者可信渠道核对的主机公钥行，使用非标准端口时名字为 [主机]:端口。不要直接信任未经比对的 ssh-keyscan 结果。
+- RELAY_KNOWN_HOSTS，经维护者可信渠道核对的主机公钥行。不要直接信任未经比对的 ssh-keyscan 结果。
 4. 本机生成独立传输钥。执行前确认目标文件不存在，ssh-keygen 遇到已有文件时保留原钥。
 
     mkdir -p -m 700 ~/.local/share/superxd-signing
