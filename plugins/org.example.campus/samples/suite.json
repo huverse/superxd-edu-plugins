@@ -1,0 +1,350 @@
+{
+  "format": 1,
+  "scenarios": [
+    {
+      "school": {
+        "name": "示例理工学院",
+        "origin": "https://jw.tech.example",
+        "options": {}
+      },
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://jw.tech.example/jw/auth",
+          "body": "xh=synthetic-2026001&pwd=synthetic&yzm=",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\"code\":0,\"data\":{\"xh\":\"synthetic-2026001\"}}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jw.tech.example/jw/captcha",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "image/png"
+            },
+            "bodyBase64": "AQID"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jw.tech.example/jw/xq",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\"code\":0,\"list\":[{\"dm\":\"2026-1\",\"mc\":\"示例 2026 秋\",\"nd\":\"2026\",\"dq\":true}]}"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://jw.tech.example/jw/kb",
+          "body": "xq=2026-1",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\"code\":0,\"rows\":[{\"kch\":\"C001\",\"kcmc\":\"示例数学\",\"jxb\":\"C001-01\",\"jsxm\":\"示例教师\",\"xqj\":\"1\",\"jc\":\"1-2\",\"zcd\":\"1-3,5\",\"cdmc\":\"一教101\"}]}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jw.tech.example/jw/zxsj",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\"code\":0,\"rows\":[{\"jc\":1,\"kssj\":\"08:00\",\"jssj\":\"08:45\"},{\"jc\":5,\"kssj\":\"14:00\",\"jssj\":\"14:45\"}]}"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://jw.tech.example/jw/cj",
+          "body": "xq=2026-1",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\"code\":0,\"rows\":[{\"kch\":\"C001\",\"kcmc\":\"示例数学\",\"xf\":\"3\",\"cj\":\"85\"}]}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "login",
+          "input": {
+            "account": "synthetic-2026001",
+            "password": "synthetic",
+            "captcha": ""
+          },
+          "expect": {
+            "status": "ok",
+            "loginId": "synthetic-2026001"
+          }
+        },
+        {
+          "method": "refreshCaptcha",
+          "input": {},
+          "expect": {
+            "imageBase64": "AQID",
+            "contentType": "image/png"
+          }
+        },
+        {
+          "method": "profile",
+          "input": {},
+          "expect": {
+            "loginId": "synthetic-2026001"
+          }
+        },
+        {
+          "method": "terms",
+          "input": {},
+          "expect": {
+            "terms": [
+              {
+                "id": "2026-1",
+                "name": "示例 2026 秋",
+                "year": "2026"
+              }
+            ],
+            "currentTermId": "2026-1"
+          }
+        },
+        {
+          "method": "schedule",
+          "input": {
+            "term": {
+              "id": "2026-1",
+              "name": "示例 2026 秋",
+              "year": "2026"
+            }
+          },
+          "expect": {
+            "empty": false,
+            "courses": [
+              {
+                "code": "C001",
+                "name": "示例数学",
+                "sectionId": "C001-01",
+                "teacher": "示例教师",
+                "meetings": [
+                  {
+                    "weekday": 1,
+                    "periodStart": 1,
+                    "periodEnd": 2,
+                    "weeks": [
+                      1,
+                      2,
+                      3,
+                      5
+                    ],
+                    "place": "一教101"
+                  }
+                ]
+              }
+            ],
+            "student": {
+              "loginId": "synthetic-2026001"
+            }
+          }
+        },
+        {
+          "method": "bells",
+          "input": {
+            "term": {
+              "id": "2026-1",
+              "name": "示例 2026 秋",
+              "year": "2026"
+            }
+          },
+          "expect": {
+            "empty": false,
+            "periods": [
+              {
+                "period": 1,
+                "dayPart": "morning",
+                "start": "08:00",
+                "end": "08:45"
+              },
+              {
+                "period": 5,
+                "dayPart": "afternoon",
+                "start": "14:00",
+                "end": "14:45"
+              }
+            ]
+          }
+        },
+        {
+          "method": "grades",
+          "input": {
+            "term": {
+              "id": "2026-1",
+              "name": "示例 2026 秋",
+              "year": "2026"
+            }
+          },
+          "expect": {
+            "effective": {
+              "empty": false,
+              "header": {
+                "loginId": "synthetic-2026001",
+                "termId": "2026-1"
+              },
+              "courses": [
+                {
+                  "code": "C001",
+                  "name": "示例数学",
+                  "credit": 3,
+                  "score": 85
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "school": {
+        "name": "示例理工学院",
+        "origin": "https://jw.tech.example",
+        "options": {}
+      },
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://jw.tech.example/jw/auth",
+          "body": "xh=synthetic-2026001&pwd=synthetic&yzm=",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\"code\":2}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jw.tech.example/jw/captcha",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "image/png"
+            },
+            "bodyBase64": "AQID"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://jw.tech.example/jw/auth",
+          "body": "xh=synthetic-2026001&pwd=synthetic-wrong&yzm=ab12",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\"code\":1}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "login",
+          "input": {
+            "account": "synthetic-2026001",
+            "password": "synthetic",
+            "captcha": ""
+          },
+          "expect": {
+            "status": "captcha",
+            "captcha": {
+              "imageBase64": "AQID",
+              "contentType": "image/png"
+            }
+          }
+        },
+        {
+          "method": "login",
+          "input": {
+            "account": "synthetic-2026001",
+            "password": "synthetic-wrong",
+            "captcha": "ab12"
+          },
+          "failure": "invalidCredentials"
+        }
+      ]
+    },
+    {
+      "school": {
+        "name": "示例理工学院",
+        "origin": "https://jw.tech.example",
+        "options": {}
+      },
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://jw.tech.example/jw/auth",
+          "body": "xh=synthetic-2026001&pwd=synthetic&yzm=",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\"code\":0,\"data\":{\"xh\":\"synthetic-2026001\"}}"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://jw.tech.example/jw/kb",
+          "body": "xq=2026-1",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\"code\":401}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "login",
+          "input": {
+            "account": "synthetic-2026001",
+            "password": "synthetic",
+            "captcha": ""
+          },
+          "expect": {
+            "status": "ok",
+            "loginId": "synthetic-2026001"
+          }
+        },
+        {
+          "method": "schedule",
+          "input": {
+            "term": {
+              "id": "2026-1",
+              "name": "示例 2026 秋",
+              "year": "2026"
+            }
+          },
+          "failure": "sessionExpired"
+        }
+      ]
+    }
+  ]
+}
