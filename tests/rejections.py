@@ -26,6 +26,9 @@ with tempfile.TemporaryDirectory() as tmp:
    cmd=["node","tool/edu_scan.mjs",str(plugin)]
   result=subprocess.run(cmd,cwd=TOOLS,capture_output=True,text=True)
   assert result.returncode and reason in result.stdout+result.stderr,(title,result.stdout,result.stderr)
+  if kind!="manifest":
+   assert ("index.js:" if kind=="source" else "samples/suite.json:") in result.stderr,result.stderr
+   if kind=="sample": assert "$.scenarios[0].requests[0].response.body" in result.stderr,result.stderr
   print("[Rejections] case="+title+" reason="+reason)
 
 with tempfile.TemporaryDirectory() as tmp:

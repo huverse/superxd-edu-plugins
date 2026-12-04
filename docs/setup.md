@@ -1,6 +1,6 @@
 # 维护者配置
 
-以下步骤由维护者在两条 PR 内容审核完成后执行。第一次发布内容和中转 authorized_keys 修改还需当次确认。私钥只从本机文件直接填进 GitHub，不放进 PR、Issue 或聊天。
+先合并主仓库，再更新适配仓库工具钉子。必须在合并适配仓库初始化 PR 之前完成以下环境、机密、Pages 和规则配置，否则 GitHub 可能自动创建不受保护的同名环境。第一次发布内容和中转 authorized_keys 修改还需当次确认。私钥只从本机文件直接填进 GitHub，不放进 PR、Issue 或聊天。
 
 1. 工具钉子。先合并 SuperXD 的 P5 PR，把 superxd.commit 改成该主仓库 main 的完整40位提交号，再从那个提交复制 types/edu_plugin.d.ts。开发时的分支提交只能用于本机演练。
 2. 在 GitHub 仓库 Settings → Environments 新建 publish。Deployment branches and tags 选 Selected branches and tags，只允许 main。Required reviewers 留空，维护者合并 PR 即为发布授权。
