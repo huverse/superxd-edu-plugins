@@ -9,7 +9,12 @@ cases=[
  ("network", "source", "https://outside.example/private", None, "network:literal"),
  ("function", "source", "new Function('return 1')", None, "dangerous:Function"),
  ("eval", "source", "eval('1')", None, "dangerous:eval"),
+ ("sxd-destructure", "source", "const {request} = sxd.http", None, "network:sxd-alias"),
+ ("duplicate-const", "source", "const checked = 1", None, "obfuscated:duplicate-const"),
  ("phone", "sample", "13800000000", None, "samples:personal-number"),
+ ("form-identity", "form", "user=realstudent&password=realpass", None, "samples:synthetic-identity"),
+ ("html-identity", "sample", "<p>姓名：某甲同学</p>", None, "samples:synthetic-identity"),
+ ("html-number", "sample", "<table><tr><td>2024010203</td></tr></table>", None, "samples:personal-number"),
 ]
 with tempfile.TemporaryDirectory() as tmp:
  for title,kind,key,value,reason in cases:
@@ -21,6 +26,8 @@ with tempfile.TemporaryDirectory() as tmp:
   else:
    if kind=="source":
     file=plugin/"index.js";file.write_text(file.read_text()+"\n"+(json.dumps(key) if title=="network" else key)+";\n")
+   elif kind=="form":
+    file=plugin/"samples/suite.json";data=json.loads(file.read_text());data["scenarios"][0]["requests"][0]["body"]=key;file.write_text(json.dumps(data))
    else:
     file=plugin/"samples/suite.json";data=json.loads(file.read_text());data["scenarios"][0]["requests"][0]["response"]["body"]=key;file.write_text(json.dumps(data))
    cmd=["node","tool/edu_scan.mjs",str(plugin)]
@@ -29,6 +36,7 @@ with tempfile.TemporaryDirectory() as tmp:
   if kind!="manifest":
    assert ("index.js:" if kind=="source" else "samples/suite.json:") in result.stderr,result.stderr
    if kind=="sample": assert "$.scenarios[0].requests[0].response.body" in result.stderr,result.stderr
+   if kind=="form": assert "$.scenarios[0].requests[0].body<form>." in result.stderr,result.stderr
   print("[Rejections] case="+title+" reason="+reason)
 
 with tempfile.TemporaryDirectory() as tmp:
