@@ -1,11 +1,23 @@
 // 合成学校使用自己的字段和错误码，插件转换为 SuperXD 契约。
 // 请求就地写固定范围，共用函数只检查响应，不隐藏请求的 url/method/purpose。
+const parseJson = (text) => {
+  let parsed;
+  try {
+    parsed = JSON.parse(text);
+  } catch {
+    throw sxd.fail('PAGE_CHANGED');
+  }
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+    throw sxd.fail('PAGE_CHANGED');
+  }
+  return parsed;
+};
 const checked = (response) => {
   if (response.status === 429) throw sxd.fail('RATE_LIMITED');
-  const data = JSON.parse(response.text);
-  if (data.result === 'expired') throw sxd.fail('SESSION_EXPIRED');
-  if (data.result !== 'ok' && data.result !== 'empty') throw sxd.fail('PAGE_CHANGED');
-  return data;
+  const body = parseJson(response.text);
+  if (body.result === 'expired') throw sxd.fail('SESSION_EXPIRED');
+  if (body.result !== 'ok' && body.result !== 'empty') throw sxd.fail('PAGE_CHANGED');
+  return body;
 };
 const termOf = (row) => ({id: row.key, name: row.title, year: row.year});
 const coursesOf = (data) => {
@@ -24,49 +36,49 @@ defineAdapter({
       body: {form: {user: account, password, captcha}, charset: 'utf-8'},
     });
     if (response.status === 429) throw sxd.fail('RATE_LIMITED');
-    const data = JSON.parse(response.text);
-    if (data.result === 'wrong') throw sxd.fail('INVALID_CREDENTIALS');
-    if (data.result === 'captcha') return {status: 'captcha',
-      captcha: {imageBase64: data.image, contentType: 'image/png', prompt: '请输入示例验证码'}};
-    if (data.result !== 'ok') throw sxd.fail('PAGE_CHANGED');
-    sxd.session.set('student', data.student);
-    return {status: 'ok', loginId: data.student, terms: data.semesters.map(termOf)};
+    const loginReply = parseJson(response.text);
+    if (loginReply.result === 'wrong') throw sxd.fail('INVALID_CREDENTIALS');
+    if (loginReply.result === 'captcha') return {status: 'captcha',
+      captcha: {imageBase64: loginReply.image, contentType: 'image/png', prompt: '请输入示例验证码'}};
+    if (loginReply.result !== 'ok') throw sxd.fail('PAGE_CHANGED');
+    sxd.session.set('student', loginReply.student);
+    return {status: 'ok', loginId: loginReply.student, terms: loginReply.semesters.map(termOf)};
   },
   refreshCaptcha: async () => {
-    const data = checked(await sxd.http.request({
+    const captchaReply = checked(await sxd.http.request({
       url: sxd.school.origin + '/api/captcha', method: 'GET', purpose: 'auth'}));
-    return {imageBase64: data.image, contentType: 'image/png'};
+    return {imageBase64: captchaReply.image, contentType: 'image/png'};
   },
   profile: async () => {
-    const data = checked(await sxd.http.request({
+    const profileReply = checked(await sxd.http.request({
       url: sxd.school.origin + '/api/profile', method: 'GET', purpose: 'query'}));
-    return {loginId: data.student};
+    return {loginId: profileReply.student};
   },
   terms: async () => {
-    const data = checked(await sxd.http.request({
+    const termsReply = checked(await sxd.http.request({
       url: sxd.school.origin + '/api/terms', method: 'GET', purpose: 'query'}));
-    return {terms: data.semesters.map(termOf), currentTermId: data.current};
+    return {terms: termsReply.semesters.map(termOf), currentTermId: termsReply.current};
   },
   schedule: async ({term}) => {
-    const data = checked(await sxd.http.request({
+    const scheduleReply = checked(await sxd.http.request({
       url: sxd.school.origin + '/api/schedule', method: 'POST', purpose: 'query',
       body: {form: {semester: term.id}}}));
-    return {...coursesOf(data), student: {loginId: sxd.session.get('student')}};
+    return {...coursesOf(scheduleReply), student: {loginId: sxd.session.get('student')}};
   },
   bells: async ({term}) => {
-    const data = checked(await sxd.http.request({
+    const bellsReply = checked(await sxd.http.request({
       url: sxd.school.origin + '/api/bells', method: 'POST', purpose: 'query',
       body: {form: {semester: term.id}}}));
-    return {empty: data.result === 'empty', periods: data.rows.map((row) =>
+    return {empty: bellsReply.result === 'empty', periods: bellsReply.rows.map((row) =>
       ({period: row.number, dayPart: row.part, start: row.from, end: row.to}))};
   },
   grades: async ({term}) => {
-    const data = checked(await sxd.http.request({
+    const gradesReply = checked(await sxd.http.request({
       url: sxd.school.origin + '/api/grades', method: 'POST', purpose: 'query',
       body: {form: {semester: term.id}}}));
-    return {effective: {empty: data.result === 'empty',
-      header: {loginId: data.student, termId: data.semester},
-      courses: data.rows.map((row) => ({code: row.course, name: row.title,
+    return {effective: {empty: gradesReply.result === 'empty',
+      header: {loginId: gradesReply.student, termId: gradesReply.semester},
+      courses: gradesReply.rows.map((row) => ({code: row.course, name: row.title,
         credit: row.units, score: row.mark}))}};
   },
 });

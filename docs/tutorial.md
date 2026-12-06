@@ -36,11 +36,12 @@ samples/suite.json 有四个独立场景，依次是全部七项能力成功、�
 ## 修改协议时必须知道的规则
 
 - 输出按[第10节数据契约](https://github.com/huverse/SuperXD/blob/main/docs/edu_plugins/platform.md#10-数据契约-v1p3-定稿与-domain-的-eduadapter-数据类型一一对上)，宿主调用按[第11节](https://github.com/huverse/SuperXD/blob/main/docs/edu_plugins/platform.md#11-宿主能力-v1p3-定稿脚本里能用的全部东西)，合成样本按[第16.2节](https://github.com/huverse/SuperXD/blob/main/docs/edu_plugins/platform.md#162-合成样本格式)。
-- 每个 sxd.http.request 就地提供对象，url、method、purpose 必须能静态确定。可使用字符串常量、常量引用、sxd.school.origin 加固定路径。call(path, form) 这类通用请求函数会被扫描拒绝，因为参数在检查时不可确定。模板把 checked(response) 做成共用函数，各请求仍就地写。
+- 每个 sxd.http.request 就地提供对象，url、method、purpose 必须能静态确定。可使用字符串常量、当前词法作用域内已定义的 const 常量引用、sxd.school.origin 加固定路径；同一个 const 名字不能在 index.js 中重复定义。sxd 的成员必须直接写 sxd.http.request(...)、sxd.fail(...)、sxd.school.origin 等属性访问与调用，解构、赋别名或下标访问会被扫描拒绝。call(path, form) 这类通用请求函数同样会被拒绝，模板把 checked(response) 做成共用函数，各请求仍就地写。
+- network 的 pathPrefix 与 pacing 的 pathPrefixes 按路径段匹配：发往 $school 的请求先去掉学校地址的基础路径再比（如学校地址为 https://jw.example.edu/jwweb 时，前缀 /api/ 对应 /jwweb/api/），发往写死来源的按完整路径比；以 / 结尾按字符串前缀，不以 / 结尾只匹配相等或紧跟 / 的路径（/auth 匹配 /auth 与 /auth/x，不匹配 /authorize）。
 - requests 按真实执行顺序，精确匹配 method、完整 url 和 body。body 没内容时写空字符串。多余、缺失或不同的请求都失败，错误指出请求序号、字段与第一个不同字符位置。
 - 表单用 body: {form: {user: account, password, captcha}, charset: 'utf-8'}。键顺序按 JavaScript 对象枚举顺序（整数键先按数值排列，其余按插入顺序），默认 utf-8；可指定 gbk。每个键和值分别编码后用 = 和 & 拼接，空格编码为 %20，不是 +。例如 {semester: '2026-0', note: 'a b+'} 变成 semester=2026-0&note=a%20b%2B。字符串 body 则原样发送。
-- 样本中所有 name 字段（包括学期名和课程名）、teacher、className、loginId、account、password 的非空值都要含 synthetic、example、合成、示例等标记。因此用「示例2026秋」、synthetic-wrong，不能只写「2026秋」或 wrong。审核扫描也会检查响应 JSON 和 base64 解码文本。学校特有的缩写字段仍由维护者人工核对合成性。
-- 手机号、18位身份证号形状会拒绝。错误不会回显这类值。请求差异预览最多240字符，常见凭据字段会被掩码，长度与差异位置按原文计算。
+- 样本中所有 JSON 与表单正文的身份字段（name、teacher、className、loginId、account、password、user、username、student、studentId 等，含学期名和课程名）以及 HTML 正文中的「姓名：」「学号：」等标签值，非空时都要含 synthetic、example、合成、示例等标记。因此用「示例2026秋」、synthetic-wrong，不能只写「2026秋」或 wrong。审核扫描同时检查响应 JSON、表单正文、HTML 正文和 base64 解码文本。学校特有的缩写字段仍由维护者人工核对合成性。
+- 手机号、18位身份证号形状及 HTML 中的8–12位学号形状会拒绝。错误不会回显这类值。请求差异预览最多240字符，常见凭据字段会被掩码，长度与差异位置按原文计算。
 - failure 写宿主分类，expect 写完整成功输出，两者二选一。下表是脚本错误与样本的对应关系。
 
 | 插件抛出 | 样本 failure |

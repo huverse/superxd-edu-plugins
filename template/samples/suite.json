@@ -366,6 +366,11 @@
             }
           },
           "failure": "rateLimited"
+        },
+        {
+          "method": "terms",
+          "input": {},
+          "failure": "pageChanged"
         }
       ],
       "requests": [
@@ -403,6 +408,18 @@
               "content-type": "application/json"
             },
             "body": "{}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://school.example/api/terms",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "text/html; charset=utf-8"
+            },
+            "body": "<html>系统维护</html>"
           }
         }
       ]
