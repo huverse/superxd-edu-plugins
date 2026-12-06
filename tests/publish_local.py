@@ -46,8 +46,17 @@ with tempfile.TemporaryDirectory() as tmp:
    run("verify");run("prune")
   assert len(list((relay/"plugins").glob("*.sxdedu")))==2
   assert len(list((pages/"edu/plugins").glob("*.sxdedu")))==2
+  # 下架已发版本且人工提前删掉下架包后，发布、核对与清理照常通过，不再保留下架包。
+  clear();shutil.rmtree(plugin)
+  for pkg in (relay/"plugins").glob("*.sxdedu"): pkg.unlink()
+  (repo/"schools.json").write_text(json.dumps({"schools":[],"withdrawn":[{"id":"org.example.synthetic","version":"1.0.2"}]},ensure_ascii=False,indent=2))
+  run("prepare");run("relay")
+  shutil.rmtree(pages);shutil.copytree(stage(),pages)
+  run("verify");run("prune")
+  assert len(list((relay/"plugins").glob("*.sxdedu")))==0
+  assert len(list((pages/"edu/plugins").glob("*.sxdedu")))==0
   # 网络核对篡改必须失败，不能获得清理资格。
   (pages/"edu/catalog.json").write_text("{}");run("verify",False)
   shutil.copytree(repo/"build/publish",OUT/"last-build",dirs_exist_ok=True)
-  print("[PublishLocal] deterministic=true no_op=true retry=true version=3 retention=2 mismatch_rejected=true")
+  print("[PublishLocal] deterministic=true no_op=true retry=true version=4 retention=2 withdrawn_pruned=true mismatch_rejected=true")
  finally:log.close();server.shutdown();server.server_close()
