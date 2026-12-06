@@ -1,0 +1,786 @@
+{
+  "format": 1,
+  "scenarios": [
+    {
+      "school": {
+        "name": "合成正方大学",
+        "origin": "https://jw.example.edu/jwglxt",
+        "options": {}
+      },
+      "calls": [
+        {
+          "method": "login",
+          "input": {
+            "account": "synthetic-01",
+            "password": "synthetic-pass",
+            "captcha": ""
+          },
+          "expect": {
+            "status": "ok",
+            "loginId": "synthetic-01",
+            "name": "合成学生",
+            "terms": [
+              {
+                "id": "2026-1",
+                "name": "示例2026-2027学年第1学期",
+                "year": "2026",
+                "order": 20261
+              }
+            ],
+            "currentTermId": "2026-1"
+          }
+        },
+        {
+          "method": "refreshCaptcha",
+          "input": {},
+          "expect": {
+            "imageBase64": "AQID",
+            "contentType": "image/jpeg",
+            "prompt": "请输入图中的验证码"
+          }
+        },
+        {
+          "method": "profile",
+          "input": {},
+          "expect": {
+            "loginId": "synthetic-01",
+            "name": "合成学生"
+          }
+        },
+        {
+          "method": "terms",
+          "input": {},
+          "expect": {
+            "terms": [
+              {
+                "id": "2026-1",
+                "name": "示例2026-2027学年第1学期",
+                "year": "2026",
+                "order": 20261
+              }
+            ],
+            "currentTermId": "2026-1"
+          }
+        },
+        {
+          "method": "schedule",
+          "input": {
+            "term": {
+              "id": "2026-1",
+              "name": "示例2026-2027学年第1学期",
+              "year": "2026"
+            }
+          },
+          "expect": {
+            "empty": false,
+            "termName": "示例2026-2027学年第1学期",
+            "student": {
+              "loginId": "synthetic-01",
+              "name": "合成学生",
+              "className": "合成班级1班"
+            },
+            "courses": [
+              {
+                "code": "CS101",
+                "name": "合成高等数学",
+                "sectionId": "JXB01",
+                "credit": 4,
+                "teacher": "合成教师甲",
+                "meetings": [
+                  {
+                    "weekday": 1,
+                    "periodStart": 1,
+                    "periodEnd": 2,
+                    "weeks": [
+                      1,
+                      3
+                    ],
+                    "place": "主校区 教学楼A101"
+                  },
+                  {
+                    "weekday": 3,
+                    "periodStart": 3,
+                    "periodEnd": 4,
+                    "weeks": [
+                      1,
+                      2
+                    ],
+                    "place": "主校区 教学楼A101"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "method": "bells",
+          "input": {
+            "term": {
+              "id": "2026-1",
+              "name": "示例2026-2027学年第1学期",
+              "year": "2026"
+            }
+          },
+          "expect": {
+            "empty": false,
+            "termName": "示例2026-2027学年第1学期",
+            "periods": [
+              {
+                "period": 1,
+                "dayPart": "morning",
+                "start": "08:00",
+                "end": "08:45"
+              },
+              {
+                "period": 5,
+                "dayPart": "afternoon",
+                "start": "14:00",
+                "end": "14:45"
+              }
+            ]
+          }
+        },
+        {
+          "method": "grades",
+          "input": {
+            "term": {
+              "id": "2026-1",
+              "name": "示例2026-2027学年第1学期",
+              "year": "2026"
+            }
+          },
+          "expect": {
+            "effective": {
+              "empty": false,
+              "header": {
+                "loginId": "synthetic-01",
+                "name": "合成学生",
+                "className": "合成班级1班",
+                "termId": "2026-1",
+                "termName": "示例2026-2027学年第1学期"
+              },
+              "courses": [
+                {
+                  "code": "CS101",
+                  "name": "合成高等数学",
+                  "credit": 4,
+                  "score": 92,
+                  "gradePoint": 4.2,
+                  "earnedCredit": 4,
+                  "attributes": {
+                    "课程性质": "必修课",
+                    "考试性质": "正常考试",
+                    "开课学院": "理学院"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://jw.example.edu/jwglxt/xtgl/login_slogin.html",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "text/html; charset=utf-8"
+            },
+            "body": "<html><body><input type=\"hidden\" id=\"mmsfjm\" value=\"1\"/><form><input type=\"hidden\" id=\"csrftoken\" name=\"csrftoken\" value=\"csrf-tok-1\"/><input name=\"yhm\"/><input type=\"password\" name=\"mm\"/><div id=\"yzmDiv\" style=\"display:none\"><input id=\"yzm\" name=\"yzm\"/></div></form></body></html>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jw.example.edu/jwglxt/xtgl/login_getPublicKey.html?time=1790000000000",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\"modulus\": \"gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgw==\", \"exponent\": \"AQAB\"}"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://jw.example.edu/jwglxt/xtgl/login_slogin.html?time=1790000000000",
+          "body": "csrftoken=csrf-tok-1&language=zh_CN&yhm=synthetic-01&mm=GntK6%2F4Rkw17qGWO20RKoMu%2BJ6cwJEfwDr1tJlT53kiz2vFkSMxLgu6p4sq7IL9R%2BtB1tn%2BA5En3tax3QDhjCA%3D%3D",
+          "response": {
+            "status": 302,
+            "headers": {
+              "location": "https://jw.example.edu/jwglxt/xtgl/index_initMenu.html",
+              "set-cookie": "JSESSIONID=zf-sess; Path=/jwglxt"
+            },
+            "body": ""
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jw.example.edu/jwglxt/xtgl/index_initMenu.html",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "text/html; charset=utf-8"
+            },
+            "body": "<html><body>个人中心 退出</body></html>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jw.example.edu/jwglxt/xtgl/index_cxYhxxIndex.html?gnmkdm=index",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "text/html; charset=utf-8"
+            },
+            "body": "<html><body><input type=\"hidden\" id=\"sessionUserKey\" value=\"synthetic-01\"/><h4 class=\"media-heading\">合成学生 学生</h4></body></html>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jw.example.edu/jwglxt/kbcx/xskbcx_cxXsKb.html?gnmkdm=N253508",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "text/html; charset=utf-8"
+            },
+            "body": "<html><body><form><select name=\"xnm\"><option value=\"2026\" selected=\"selected\">示例2026-2027学年</option></select><select name=\"xqm\"><option value=\"3\" selected=\"selected\">第1学期</option></select></form></body></html>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jw.example.edu/jwglxt/cjcx/cjcx_cxDgXscj.html?gnmkdm=N305005",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "text/html; charset=utf-8"
+            },
+            "body": "<html><body><form><select name=\"xnm\"><option value=\"2026\" selected=\"selected\">示例2026-2027学年</option></select><select name=\"xqm\"><option value=\"3\" selected=\"selected\">第1学期</option></select></form></body></html>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jw.example.edu/jwglxt/kaptcha?time=1790000000000",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "image/jpeg"
+            },
+            "bodyBase64": "AQID"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jw.example.edu/jwglxt/xtgl/index_cxYhxxIndex.html?gnmkdm=index",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "text/html; charset=utf-8"
+            },
+            "body": "<html><body><input type=\"hidden\" id=\"sessionUserKey\" value=\"synthetic-01\"/><h4 class=\"media-heading\">合成学生 学生</h4></body></html>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jw.example.edu/jwglxt/kbcx/xskbcx_cxXsKb.html?gnmkdm=N253508",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "text/html; charset=utf-8"
+            },
+            "body": "<html><body><form><select name=\"xnm\"><option value=\"2026\" selected=\"selected\">示例2026-2027学年</option></select><select name=\"xqm\"><option value=\"3\" selected=\"selected\">第1学期</option></select></form></body></html>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jw.example.edu/jwglxt/cjcx/cjcx_cxDgXscj.html?gnmkdm=N305005",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "text/html; charset=utf-8"
+            },
+            "body": "<html><body><form><select name=\"xnm\"><option value=\"2026\" selected=\"selected\">示例2026-2027学年</option></select><select name=\"xqm\"><option value=\"3\" selected=\"selected\">第1学期</option></select></form></body></html>"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://jw.example.edu/jwglxt/kbcx/xskbcx_cxXsKb.html?gnmkdm=N253508",
+          "body": "xnm=2026&xqm=3",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\"xsxx\": {\"XH\": \"synthetic-01\", \"XM\": \"合成学生\", \"BJMC\": \"合成班级1班\", \"XQH_ID\": \"campus1\"}, \"kbList\": [{\"kch_id\": \"CS101\", \"kcmc\": \"合成高等数学\", \"jxb_id\": \"JXB01\", \"xm\": \"合成教师甲\", \"xqmc\": \"主校区\", \"cdmc\": \"教学楼A101\", \"xqj\": \"1\", \"jcs\": \"1-2\", \"zcd\": \"1-4周(单)\", \"xf\": \"4\"}, {\"kch_id\": \"CS101\", \"kcmc\": \"合成高等数学\", \"jxb_id\": \"JXB01\", \"xm\": \"合成教师甲\", \"xqmc\": \"主校区\", \"cdmc\": \"教学楼A101\", \"xqj\": \"3\", \"jcs\": \"3-4\", \"zcd\": \"1-2周\", \"xf\": \"4\"}]}"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://jw.example.edu/jwglxt/kbcx/xskbcx_cxRjc.html?gnmkdm=N2151",
+          "body": "xnm=2026&xqm=3&xqh_id=campus1",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "[{\"jcmc\": \"第1节\", \"qssj\": \"08:00:00\", \"jssj\": \"08:45:00\"}, {\"jcmc\": \"第5节\", \"qssj\": \"14:00:00\", \"jssj\": \"14:45:00\"}]"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://jw.example.edu/jwglxt/cjcx/cjcx_cxDgXscj.html?doType=query&gnmkdm=N305005",
+          "body": "xnm=2026&xqm=3&queryModel.showCount=500&queryModel.currentPage=1&queryModel.sortName=&queryModel.sortOrder=asc&time=0",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\"items\": [{\"xh\": \"synthetic-01\", \"xm\": \"合成学生\", \"bj\": \"合成班级1班\", \"xnm\": \"2026\", \"xqm\": \"3\", \"kch\": \"CS101\", \"kcmc\": \"合成高等数学\", \"xf\": \"4.0\", \"cj\": \"92\", \"jd\": \"4.2\", \"hdxf\": \"4.0\", \"kcxzmc\": \"必修课\", \"ksxz\": \"正常考试\", \"kkbmmc\": \"理学院\"}]}"
+          }
+        }
+      ]
+    },
+    {
+      "school": {
+        "name": "合成正方大学",
+        "origin": "https://jw.example.edu/jwglxt",
+        "options": {}
+      },
+      "calls": [
+        {
+          "method": "login",
+          "input": {
+            "account": "synthetic-01",
+            "password": "synthetic-pass",
+            "captcha": ""
+          },
+          "expect": {
+            "status": "captcha",
+            "captcha": {
+              "imageBase64": "AQID",
+              "contentType": "image/png",
+              "prompt": "请输入图中的验证码"
+            }
+          }
+        },
+        {
+          "method": "login",
+          "input": {
+            "account": "synthetic-01",
+            "password": "synthetic-wrong",
+            "captcha": "synthetic-code"
+          },
+          "failure": "invalidCredentials"
+        },
+        {
+          "method": "login",
+          "input": {
+            "account": "synthetic-01",
+            "password": "synthetic-pass",
+            "captcha": ""
+          },
+          "expect": {
+            "status": "ok",
+            "loginId": "synthetic-01",
+            "name": "合成学生",
+            "terms": [
+              {
+                "id": "2026-1",
+                "name": "示例2026-2027学年第1学期",
+                "year": "2026",
+                "order": 20261
+              }
+            ],
+            "currentTermId": "2026-1"
+          }
+        }
+      ],
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://jw.example.edu/jwglxt/xtgl/login_slogin.html",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "text/html; charset=utf-8"
+            },
+            "body": "<html><body><input type=\"hidden\" id=\"mmsfjm\" value=\"1\"/><form><input type=\"hidden\" id=\"csrftoken\" name=\"csrftoken\" value=\"csrf-tok-cap\"/><input name=\"yhm\"/><input type=\"password\" name=\"mm\"/><div id=\"yzmDiv\"><input id=\"yzm\" name=\"yzm\"/></div></form></body></html>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jw.example.edu/jwglxt/kaptcha?time=1790000000000",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "image/png"
+            },
+            "bodyBase64": "AQID"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jw.example.edu/jwglxt/xtgl/login_getPublicKey.html?time=1790000000000",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\"modulus\": \"gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgw==\", \"exponent\": \"AQAB\"}"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://jw.example.edu/jwglxt/xtgl/login_slogin.html?time=1790000000000",
+          "body": "csrftoken=csrf-tok-cap&language=zh_CN&yhm=synthetic-01&mm=Wzzaab5X5pEwwfgMyP651Avc1L5Z%2B%2FUvcePdAJCxazLPoXP7TrDL%2Bc744EilkEQF1ZS1P7J%2FQQJfQlYqz1juXQ%3D%3D&yzm=synthetic-code",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "text/html; charset=utf-8"
+            },
+            "body": "<html><body><form><input type=\"hidden\" id=\"csrftoken\" value=\"csrf-tok-2\"/><input type=\"password\" name=\"mm\"/><p id=\"tips\">用户名或密码不正确</p></form></body></html>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jw.example.edu/jwglxt/xtgl/login_slogin.html",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "text/html; charset=utf-8"
+            },
+            "body": "<html><body><input type=\"hidden\" id=\"mmsfjm\" value=\"1\"/><form><input type=\"hidden\" id=\"csrftoken\" name=\"csrftoken\" value=\"csrf-tok-1\"/><input name=\"yhm\"/><input type=\"password\" name=\"mm\"/><div id=\"yzmDiv\" style=\"display:none\"><input id=\"yzm\" name=\"yzm\"/></div></form></body></html>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jw.example.edu/jwglxt/xtgl/login_getPublicKey.html?time=1790000000000",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\"modulus\": \"gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgw==\", \"exponent\": \"AQAB\"}"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://jw.example.edu/jwglxt/xtgl/login_slogin.html?time=1790000000000",
+          "body": "csrftoken=csrf-tok-1&language=zh_CN&yhm=synthetic-01&mm=GntK6%2F4Rkw17qGWO20RKoMu%2BJ6cwJEfwDr1tJlT53kiz2vFkSMxLgu6p4sq7IL9R%2BtB1tn%2BA5En3tax3QDhjCA%3D%3D",
+          "response": {
+            "status": 302,
+            "headers": {
+              "location": "https://jw.example.edu/jwglxt/xtgl/index_initMenu.html",
+              "set-cookie": "JSESSIONID=zf-sess; Path=/jwglxt"
+            },
+            "body": ""
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jw.example.edu/jwglxt/xtgl/index_initMenu.html",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "text/html; charset=utf-8"
+            },
+            "body": "<html><body>个人中心 退出</body></html>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jw.example.edu/jwglxt/xtgl/index_cxYhxxIndex.html?gnmkdm=index",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "text/html; charset=utf-8"
+            },
+            "body": "<html><body><input type=\"hidden\" id=\"sessionUserKey\" value=\"synthetic-01\"/><h4 class=\"media-heading\">合成学生 学生</h4></body></html>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jw.example.edu/jwglxt/kbcx/xskbcx_cxXsKb.html?gnmkdm=N253508",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "text/html; charset=utf-8"
+            },
+            "body": "<html><body><form><select name=\"xnm\"><option value=\"2026\" selected=\"selected\">示例2026-2027学年</option></select><select name=\"xqm\"><option value=\"3\" selected=\"selected\">第1学期</option></select></form></body></html>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jw.example.edu/jwglxt/cjcx/cjcx_cxDgXscj.html?gnmkdm=N305005",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "text/html; charset=utf-8"
+            },
+            "body": "<html><body><form><select name=\"xnm\"><option value=\"2026\" selected=\"selected\">示例2026-2027学年</option></select><select name=\"xqm\"><option value=\"3\" selected=\"selected\">第1学期</option></select></form></body></html>"
+          }
+        }
+      ]
+    },
+    {
+      "school": {
+        "name": "合成正方大学",
+        "origin": "https://jw.example.edu/jwglxt",
+        "options": {
+          "scheduleGnmkdm": "N2151"
+        }
+      },
+      "calls": [
+        {
+          "method": "login",
+          "input": {
+            "account": "synthetic-01",
+            "password": "synthetic-pass",
+            "captcha": ""
+          },
+          "expect": {
+            "status": "ok",
+            "loginId": "synthetic-01",
+            "name": "合成学生",
+            "terms": [
+              {
+                "id": "2026-1",
+                "name": "示例2026-2027学年第1学期",
+                "year": "2026",
+                "order": 20261
+              }
+            ],
+            "currentTermId": "2026-1"
+          }
+        },
+        {
+          "method": "schedule",
+          "input": {
+            "term": {
+              "id": "2026-1",
+              "name": "示例2026-2027学年第1学期",
+              "year": "2026"
+            }
+          },
+          "expect": {
+            "empty": true,
+            "courses": [],
+            "termName": "示例2026-2027学年第1学期",
+            "student": {
+              "loginId": "synthetic-01",
+              "name": "合成学生"
+            }
+          }
+        },
+        {
+          "method": "grades",
+          "input": {
+            "term": {
+              "id": "2026-1",
+              "name": "示例2026-2027学年第1学期",
+              "year": "2026"
+            }
+          },
+          "expect": {
+            "effective": {
+              "empty": true,
+              "header": {
+                "loginId": "synthetic-01",
+                "name": "合成学生",
+                "termId": "2026-1",
+                "termName": "示例2026-2027学年第1学期"
+              },
+              "courses": []
+            }
+          }
+        },
+        {
+          "method": "schedule",
+          "input": {
+            "term": {
+              "id": "2026-1",
+              "name": "示例2026-2027学年第1学期",
+              "year": "2026"
+            }
+          },
+          "failure": "sessionExpired"
+        },
+        {
+          "method": "grades",
+          "input": {
+            "term": {
+              "id": "2026-1",
+              "name": "示例2026-2027学年第1学期",
+              "year": "2026"
+            }
+          },
+          "failure": "rateLimited"
+        }
+      ],
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://jw.example.edu/jwglxt/xtgl/login_slogin.html",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "text/html; charset=utf-8"
+            },
+            "body": "<html><body><input type=\"hidden\" id=\"mmsfjm\" value=\"1\"/><form><input type=\"hidden\" id=\"csrftoken\" name=\"csrftoken\" value=\"csrf-tok-1\"/><input name=\"yhm\"/><input type=\"password\" name=\"mm\"/><div id=\"yzmDiv\" style=\"display:none\"><input id=\"yzm\" name=\"yzm\"/></div></form></body></html>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jw.example.edu/jwglxt/xtgl/login_getPublicKey.html?time=1790000000000",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\"modulus\": \"gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgw==\", \"exponent\": \"AQAB\"}"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://jw.example.edu/jwglxt/xtgl/login_slogin.html?time=1790000000000",
+          "body": "csrftoken=csrf-tok-1&language=zh_CN&yhm=synthetic-01&mm=GntK6%2F4Rkw17qGWO20RKoMu%2BJ6cwJEfwDr1tJlT53kiz2vFkSMxLgu6p4sq7IL9R%2BtB1tn%2BA5En3tax3QDhjCA%3D%3D",
+          "response": {
+            "status": 302,
+            "headers": {
+              "location": "https://jw.example.edu/jwglxt/xtgl/index_initMenu.html",
+              "set-cookie": "JSESSIONID=zf-sess; Path=/jwglxt"
+            },
+            "body": ""
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jw.example.edu/jwglxt/xtgl/index_initMenu.html",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "text/html; charset=utf-8"
+            },
+            "body": "<html><body>个人中心 退出</body></html>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jw.example.edu/jwglxt/xtgl/index_cxYhxxIndex.html?gnmkdm=index",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "text/html; charset=utf-8"
+            },
+            "body": "<html><body><input type=\"hidden\" id=\"sessionUserKey\" value=\"synthetic-01\"/><h4 class=\"media-heading\">合成学生 学生</h4></body></html>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jw.example.edu/jwglxt/kbcx/xskbcx_cxXskbcxIndex.html?gnmkdm=N2151",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "text/html; charset=utf-8"
+            },
+            "body": "<html><body><form><select name=\"xnm\"><option value=\"2026\" selected=\"selected\">示例2026-2027学年</option></select><select name=\"xqm\"><option value=\"3\" selected=\"selected\">第1学期</option></select></form></body></html>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jw.example.edu/jwglxt/cjcx/cjcx_cxDgXscj.html?gnmkdm=N305005",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "text/html; charset=utf-8"
+            },
+            "body": "<html><body><form><select name=\"xnm\"><option value=\"2026\" selected=\"selected\">示例2026-2027学年</option></select><select name=\"xqm\"><option value=\"3\" selected=\"selected\">第1学期</option></select></form></body></html>"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://jw.example.edu/jwglxt/kbcx/xskbcx_cxXsKb.html?gnmkdm=N2151",
+          "body": "xnm=2026&xqm=3",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "text/plain"
+            },
+            "body": "\"无访问权限\""
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://jw.example.edu/jwglxt/kbcx/xskbcx_cxXsgrkb.html?gnmkdm=N2151",
+          "body": "xnm=2026&xqm=3&kzlx=ck&xsdm=&kclbdm=&kclxdm=",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\"kbList\":[]}"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://jw.example.edu/jwglxt/cjcx/cjcx_cxDgXscj.html?doType=query&gnmkdm=N305005",
+          "body": "xnm=2026&xqm=3&queryModel.showCount=500&queryModel.currentPage=1&queryModel.sortName=&queryModel.sortOrder=asc&time=0",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\"items\":[]}"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://jw.example.edu/jwglxt/kbcx/xskbcx_cxXsKb.html?gnmkdm=N2151",
+          "body": "xnm=2026&xqm=3",
+          "response": {
+            "status": 302,
+            "headers": {
+              "location": "https://jw.example.edu/jwglxt/xtgl/login_slogin.html"
+            },
+            "body": ""
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://jw.example.edu/jwglxt/cjcx/cjcx_cxDgXscj.html?doType=query&gnmkdm=N305005",
+          "body": "xnm=2026&xqm=3&queryModel.showCount=500&queryModel.currentPage=1&queryModel.sortName=&queryModel.sortOrder=asc&time=0",
+          "response": {
+            "status": 429,
+            "headers": {},
+            "body": ""
+          }
+        }
+      ]
+    }
+  ]
+}

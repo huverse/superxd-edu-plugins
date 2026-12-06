@@ -1,0 +1,570 @@
+{
+  "format": 1,
+  "scenarios": [
+    {
+      "school": {
+        "name": "湖北医药学院合成样本",
+        "origin": "https://jw.hbmu.edu.cn",
+        "options": {}
+      },
+      "calls": [
+        {
+          "method": "login",
+          "input": {
+            "account": "synthetic-01",
+            "password": "synthetic-pass",
+            "captcha": ""
+          },
+          "expect": {
+            "status": "ok",
+            "loginId": "synthetic-01",
+            "name": "合成学生",
+            "terms": [
+              {
+                "id": "2026-01",
+                "name": "示例2026-2027学年第1学期",
+                "year": "2026",
+                "order": 202601
+              }
+            ],
+            "currentTermId": "2026-01"
+          }
+        },
+        {
+          "method": "profile",
+          "input": {},
+          "expect": {
+            "loginId": "synthetic-01",
+            "name": "合成学生"
+          }
+        },
+        {
+          "method": "terms",
+          "input": {},
+          "expect": {
+            "terms": [
+              {
+                "id": "2026-01",
+                "name": "示例2026-2027学年第1学期",
+                "year": "2026",
+                "order": 202601
+              }
+            ],
+            "currentTermId": "2026-01"
+          }
+        },
+        {
+          "method": "schedule",
+          "input": {
+            "term": {
+              "id": "2026-01",
+              "name": "示例2026-2027学年第1学期",
+              "year": "2026"
+            }
+          },
+          "expect": {
+            "empty": false,
+            "termName": "示例2026-2027学年第1学期",
+            "student": {
+              "loginId": "synthetic-01",
+              "name": "合成学生"
+            },
+            "courses": [
+              {
+                "code": "MED101",
+                "name": "合成生理学",
+                "sectionId": "JXB-MED1",
+                "teacher": "合成教师甲",
+                "meetings": [
+                  {
+                    "weekday": 2,
+                    "periodStart": 1,
+                    "periodEnd": 2,
+                    "weeks": [
+                      1,
+                      2
+                    ],
+                    "place": "医学楼301"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "method": "grades",
+          "input": {
+            "term": {
+              "id": "2026-01",
+              "name": "示例2026-2027学年第1学期",
+              "year": "2026"
+            }
+          },
+          "expect": {
+            "effective": {
+              "empty": false,
+              "header": {
+                "loginId": "synthetic-01",
+                "name": "合成学生",
+                "termId": "2026-01",
+                "termName": "示例2026-2027学年第1学期"
+              },
+              "courses": [
+                {
+                  "code": "MED101",
+                  "name": "合成生理学",
+                  "credit": 4,
+                  "score": 91,
+                  "gradePoint": 4.1,
+                  "attributes": {
+                    "考试性质": "正常考试"
+                  }
+                },
+                {
+                  "code": "MED102",
+                  "name": "合成生物化学",
+                  "credit": 3,
+                  "score": "未公布",
+                  "gradePoint": null,
+                  "attributes": {
+                    "考试性质": "正常考试"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://sso.hbmu.edu.cn/cas/login?service=https%3A%2F%2Fjw.hbmu.edu.cn%2Fnew%2FssoLogin",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "text/html; charset=utf-8"
+            },
+            "body": "<html><body><form id=\"fm1\" method=\"post\"><input type=\"hidden\" name=\"lt\" value=\"LT-SYNTHETIC\"/><input type=\"hidden\" name=\"execution\" value=\"e1s1\"/><input type=\"hidden\" name=\"_eventId\" value=\"submit\"/><input name=\"username\"/><input type=\"password\" name=\"password\"/></form><div id=\"error-tip-div\"></div><script>var key = CryptoJS.enc.Utf8.parse(\"abcdefghijklmnop\");</script></body></html>"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://sso.hbmu.edu.cn/cas/login?service=https%3A%2F%2Fjw.hbmu.edu.cn%2Fnew%2FssoLogin",
+          "body": "username=synthetic-01&password=FA4B3999530B7D81D210530222D74D14&lt=LT-SYNTHETIC&execution=e1s1&_eventId=submit&openid=",
+          "response": {
+            "status": 302,
+            "headers": {
+              "location": "https://jw.hbmu.edu.cn/new/ssoLogin?ticket=ST-SYNTHETIC-1"
+            },
+            "body": ""
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jw.hbmu.edu.cn/new/ssoLogin?ticket=ST-SYNTHETIC-1",
+          "body": "",
+          "response": {
+            "status": 302,
+            "headers": {
+              "location": "https://jw.hbmu.edu.cn/login!welcome.action",
+              "set-cookie": "JSESSIONID=hbmu-1; Path=/"
+            },
+            "body": ""
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jw.hbmu.edu.cn/login!welcome.action",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "text/html; charset=utf-8"
+            },
+            "body": "<html>欢迎</html>"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://jw.hbmu.edu.cn/xskccjxx!getDataList.action",
+          "body": "xnxqdm=&primarySort=%20cjdm%20asc%20&sort=xnxqdm%2Ccjdm&order=asc&page=1&rows=1",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\"total\": 1, \"rows\": [{\"xnxqdm\": \"202601\", \"kcmc\": \"合成生理学\", \"kcbh\": \"MED101\", \"kcdm\": \"MED101A\", \"zcj\": \"91\", \"cjdm\": \"CJ1\", \"xf\": \"4\", \"cjjd\": \"4.1\", \"ksxzmc\": \"正常考试\", \"xsbh\": \"synthetic-01\", \"xsxm\": \"合成学生\"}]}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jw.hbmu.edu.cn/xsgrkbcx!getXsgrbkList.action",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "text/html; charset=utf-8"
+            },
+            "body": "<html><body><select id=\"xnxqdm\" name=\"xnxqdm\"><option value=\"202601\" selected=\"selected\">示例2026-2027学年第1学期</option></select><select id=\"zc\"><option value=\"1\">1</option><option value=\"2\">2</option></select><input id=\"xsdm\" value=\"synthetic-01\"/><input id=\"xsxm\" value=\"合成学生\"/></body></html>"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://jw.hbmu.edu.cn/xskccjxx!getDataList.action",
+          "body": "xnxqdm=&primarySort=%20cjdm%20asc%20&sort=xnxqdm%2Ccjdm&order=asc&page=1&rows=1",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\"total\": 1, \"rows\": [{\"xnxqdm\": \"202601\", \"kcmc\": \"合成生理学\", \"kcbh\": \"MED101\", \"kcdm\": \"MED101A\", \"zcj\": \"91\", \"cjdm\": \"CJ1\", \"xf\": \"4\", \"cjjd\": \"4.1\", \"ksxzmc\": \"正常考试\", \"xsbh\": \"synthetic-01\", \"xsxm\": \"合成学生\"}]}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jw.hbmu.edu.cn/xsgrkbcx!getXsgrbkList.action",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "text/html; charset=utf-8"
+            },
+            "body": "<html><body><select id=\"xnxqdm\" name=\"xnxqdm\"><option value=\"202601\" selected=\"selected\">示例2026-2027学年第1学期</option></select><select id=\"zc\"><option value=\"1\">1</option><option value=\"2\">2</option></select><input id=\"xsdm\" value=\"synthetic-01\"/><input id=\"xsxm\" value=\"合成学生\"/></body></html>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jw.hbmu.edu.cn/xsgrkbcx!getXsgrbkList.action?xnxqdm=202601",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "text/html; charset=utf-8"
+            },
+            "body": "<html><body><select id=\"xnxqdm\" name=\"xnxqdm\"><option value=\"202601\" selected=\"selected\">示例2026-2027学年第1学期</option></select><select id=\"zc\"><option value=\"1\">1</option><option value=\"2\">2</option></select><input id=\"xsdm\" value=\"synthetic-01\"/><input id=\"xsxm\" value=\"合成学生\"/></body></html>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jw.hbmu.edu.cn/xsgrkbcx!getKbRq.action?xnxqdm=202601&zc=1",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "[[{\"kcmc\": \"合成生理学\", \"kcbh\": \"MED101\", \"jxbdm\": \"JXB-MED1\", \"teaxms\": \"合成教师甲\", \"jxcdmc\": \"医学楼301\", \"xq\": \"2\", \"jcdm2\": \"01,02\"}], [{\"xqmc\": \"1\", \"rq\": \"2026-08-31\"}]]"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jw.hbmu.edu.cn/xsgrkbcx!getKbRq.action?xnxqdm=202601&zc=2",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "[[{\"kcmc\": \"合成生理学\", \"kcbh\": \"MED101\", \"jxbdm\": \"JXB-MED1\", \"teaxms\": \"合成教师甲\", \"jxcdmc\": \"医学楼301\", \"xq\": \"2\", \"jcdm2\": \"01,02\"}], [{\"xqmc\": \"1\", \"rq\": \"2026-09-07\"}]]"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://jw.hbmu.edu.cn/xskccjxx!getDataList.action",
+          "body": "xnxqdm=202601&primarySort=%20cjdm%20asc%20&sort=xnxqdm%2Ccjdm&order=asc&page=1&rows=200",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\"total\": 2, \"rows\": [{\"xnxqdm\": \"202601\", \"kcmc\": \"合成生理学\", \"kcbh\": \"MED101\", \"kcdm\": \"MED101A\", \"zcj\": \"91\", \"cjdm\": \"CJ1\", \"xf\": \"4\", \"cjjd\": \"4.1\", \"ksxzmc\": \"正常考试\", \"xsbh\": \"synthetic-01\", \"xsxm\": \"合成学生\"}, {\"xnxqdm\": \"202601\", \"kcmc\": \"合成生物化学\", \"kcbh\": \"MED102\", \"kcdm\": \"MED102A\", \"zcj\": \"\", \"cjdm\": \"\", \"xf\": \"3\", \"cjjd\": \"\", \"ksxzmc\": \"正常考试\", \"xsbh\": \"synthetic-01\", \"xsxm\": \"合成学生\"}]}"
+          }
+        }
+      ]
+    },
+    {
+      "school": {
+        "name": "湖北医药学院合成样本",
+        "origin": "https://jw.hbmu.edu.cn",
+        "options": {}
+      },
+      "calls": [
+        {
+          "method": "login",
+          "input": {
+            "account": "synthetic-01",
+            "password": "synthetic-wrong",
+            "captcha": ""
+          },
+          "failure": "invalidCredentials"
+        },
+        {
+          "method": "login",
+          "input": {
+            "account": "synthetic-01",
+            "password": "synthetic-pass",
+            "captcha": ""
+          },
+          "failure": "unsupported"
+        },
+        {
+          "method": "login",
+          "input": {
+            "account": "synthetic-01",
+            "password": "synthetic-pass",
+            "captcha": ""
+          },
+          "expect": {
+            "status": "ok",
+            "loginId": "synthetic-01",
+            "name": "合成学生",
+            "terms": [
+              {
+                "id": "2026-01",
+                "name": "示例2026-2027学年第1学期",
+                "year": "2026",
+                "order": 202601
+              }
+            ],
+            "currentTermId": "2026-01"
+          }
+        },
+        {
+          "method": "schedule",
+          "input": {
+            "term": {
+              "id": "2026-01",
+              "name": "示例2026-2027学年第1学期",
+              "year": "2026"
+            }
+          },
+          "expect": {
+            "empty": true,
+            "courses": [],
+            "termName": "示例2026-2027学年第1学期",
+            "student": {
+              "loginId": "synthetic-01",
+              "name": "合成学生"
+            }
+          }
+        },
+        {
+          "method": "grades",
+          "input": {
+            "term": {
+              "id": "2026-01",
+              "name": "示例2026-2027学年第1学期",
+              "year": "2026"
+            }
+          },
+          "expect": {
+            "effective": {
+              "empty": true,
+              "header": {
+                "loginId": "synthetic-01",
+                "name": "合成学生",
+                "termId": "2026-01",
+                "termName": "示例2026-2027学年第1学期"
+              },
+              "courses": []
+            }
+          }
+        },
+        {
+          "method": "grades",
+          "input": {
+            "term": {
+              "id": "2026-01",
+              "name": "示例2026-2027学年第1学期",
+              "year": "2026"
+            }
+          },
+          "failure": "sessionExpired"
+        }
+      ],
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://sso.hbmu.edu.cn/cas/login?service=https%3A%2F%2Fjw.hbmu.edu.cn%2Fnew%2FssoLogin",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "text/html; charset=utf-8"
+            },
+            "body": "<html><body><form id=\"fm1\" method=\"post\"><input type=\"hidden\" name=\"lt\" value=\"LT-SYNTHETIC\"/><input type=\"hidden\" name=\"execution\" value=\"e1s1\"/><input type=\"hidden\" name=\"_eventId\" value=\"submit\"/><input name=\"username\"/><input type=\"password\" name=\"password\"/></form><div id=\"error-tip-div\"></div><script>var key = CryptoJS.enc.Utf8.parse(\"abcdefghijklmnop\");</script></body></html>"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://sso.hbmu.edu.cn/cas/login?service=https%3A%2F%2Fjw.hbmu.edu.cn%2Fnew%2FssoLogin",
+          "body": "username=synthetic-01&password=0DB88923B15FBE44A89E8531D85AB9CC&lt=LT-SYNTHETIC&execution=e1s1&_eventId=submit&openid=",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "text/html; charset=utf-8"
+            },
+            "body": "<html><body><form id=\"fm1\"></form><div id=\"error-tip-div\">用户名或密码错误</div></body></html>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://sso.hbmu.edu.cn/cas/login?service=https%3A%2F%2Fjw.hbmu.edu.cn%2Fnew%2FssoLogin",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "text/html; charset=utf-8"
+            },
+            "body": "<html><body><form id=\"fm1\" method=\"post\"><input type=\"hidden\" name=\"lt\" value=\"LT-SYNTHETIC\"/><input type=\"hidden\" name=\"execution\" value=\"e1s1\"/><input type=\"hidden\" name=\"_eventId\" value=\"submit\"/><input name=\"username\"/><input type=\"password\" name=\"password\"/></form><div id=\"error-tip-div\"></div><script>var key = CryptoJS.enc.Utf8.parse(\"abcdefghijklmnop\");</script></body></html>"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://sso.hbmu.edu.cn/cas/login?service=https%3A%2F%2Fjw.hbmu.edu.cn%2Fnew%2FssoLogin",
+          "body": "username=synthetic-01&password=FA4B3999530B7D81D210530222D74D14&lt=LT-SYNTHETIC&execution=e1s1&_eventId=submit&openid=",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "text/html; charset=utf-8"
+            },
+            "body": "<html><body><form id=\"fm1\"></form><div id=\"error-tip-div\">请输入手机短信动态码完成二次认证</div></body></html>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://sso.hbmu.edu.cn/cas/login?service=https%3A%2F%2Fjw.hbmu.edu.cn%2Fnew%2FssoLogin",
+          "body": "",
+          "response": {
+            "status": 302,
+            "headers": {
+              "location": "https://jw.hbmu.edu.cn/new/ssoLogin?ticket=ST-REUSE"
+            },
+            "body": ""
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jw.hbmu.edu.cn/new/ssoLogin?ticket=ST-REUSE",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "text/html; charset=utf-8"
+            },
+            "body": "<html>已进入教务</html>"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://jw.hbmu.edu.cn/xskccjxx!getDataList.action",
+          "body": "xnxqdm=&primarySort=%20cjdm%20asc%20&sort=xnxqdm%2Ccjdm&order=asc&page=1&rows=1",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\"total\":0,\"rows\":[]}"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://jw.hbmu.edu.cn/xsksap!getDataList.action",
+          "body": "xnxqdm=&sort=zc%2Cxq%2Cjcdm2&order=asc&page=1&rows=1",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\"total\":0,\"rows\":[]}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jw.hbmu.edu.cn/xsgrkbcx!getXsgrbkList.action",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "text/html; charset=utf-8"
+            },
+            "body": "<html><body><select id=\"xnxqdm\" name=\"xnxqdm\"><option value=\"202601\" selected=\"selected\">示例2026-2027学年第1学期</option></select><select id=\"zc\"><option value=\"1\">1</option><option value=\"2\">2</option></select><input id=\"xsdm\" value=\"synthetic-01\"/><input id=\"xsxm\" value=\"合成学生\"/></body></html>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jw.hbmu.edu.cn/xsgrkbcx!getXsgrbkList.action",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "text/html; charset=utf-8"
+            },
+            "body": "<html><body><select id=\"xnxqdm\" name=\"xnxqdm\"><option value=\"202601\" selected=\"selected\">示例2026-2027学年第1学期</option></select><select id=\"zc\"><option value=\"1\">1</option><option value=\"2\">2</option></select><input id=\"xsdm\" value=\"synthetic-01\"/><input id=\"xsxm\" value=\"合成学生\"/></body></html>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jw.hbmu.edu.cn/xsgrkbcx!getXsgrbkList.action?xnxqdm=202601",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "text/html; charset=utf-8"
+            },
+            "body": "<html><body><select id=\"xnxqdm\" name=\"xnxqdm\"><option value=\"202601\" selected=\"selected\">示例2026-2027学年第1学期</option></select><select id=\"zc\"><option value=\"1\">1</option><option value=\"2\">2</option></select><input id=\"xsdm\" value=\"synthetic-01\"/><input id=\"xsxm\" value=\"合成学生\"/></body></html>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jw.hbmu.edu.cn/xsgrkbcx!getKbRq.action?xnxqdm=202601&zc=1",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "[[],[{\"rq\":\"2026-08-31\"}]]"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jw.hbmu.edu.cn/xsgrkbcx!getKbRq.action?xnxqdm=202601&zc=2",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "[[],[{\"rq\":\"2026-09-07\"}]]"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://jw.hbmu.edu.cn/xskccjxx!getDataList.action",
+          "body": "xnxqdm=202601&primarySort=%20cjdm%20asc%20&sort=xnxqdm%2Ccjdm&order=asc&page=1&rows=200",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\"total\":0,\"rows\":[]}"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://jw.hbmu.edu.cn/xskccjxx!getDataList.action",
+          "body": "xnxqdm=202601&primarySort=%20cjdm%20asc%20&sort=xnxqdm%2Ccjdm&order=asc&page=1&rows=200",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "text/html; charset=utf-8"
+            },
+            "body": "<html><body><button>立即登录</button><a href=\"#\">使用统一认证中心登录</a></body></html>"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -10,7 +10,7 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
   elif self.path.startswith("/v1/app/edu/plugins/"):self.path="/relay/plugins/"+self.path.split("/")[-1]
   return super().do_GET()
 with tempfile.TemporaryDirectory() as tmp:
- base=pathlib.Path(tmp);repo=base/"repo";shutil.copytree(ROOT,repo,ignore=shutil.ignore_patterns(".git",".tools","build"))
+ base=pathlib.Path(tmp);repo=base/"repo";shutil.copytree(ROOT,repo,ignore=shutil.ignore_patterns(".git",".tools","build","plugins"));(repo/"plugins").mkdir()
  subprocess.run(["git","init",str(repo)],check=True,capture_output=True)
  subprocess.run(["git","-C",str(repo),"add","."],check=True)
  subprocess.run(["git","-C",str(repo),"-c","user.name=Synthetic","-c","user.email=synthetic@example.org","commit","-m","synthetic"],check=True,capture_output=True)

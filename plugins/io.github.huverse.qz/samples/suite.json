@@ -1,0 +1,547 @@
+{
+  "format": 1,
+  "scenarios": [
+    {
+      "school": {
+        "name": "合成强智大学",
+        "origin": "https://jw.example.edu/jsxsd",
+        "options": {}
+      },
+      "calls": [
+        {
+          "method": "login",
+          "input": {
+            "account": "synthetic-01",
+            "password": "synthetic-pass",
+            "captcha": ""
+          },
+          "expect": {
+            "status": "ok",
+            "loginId": "synthetic-01",
+            "name": "合成学生",
+            "terms": [
+              {
+                "id": "2026-1",
+                "name": "示例2026-2027学年第1学期",
+                "year": "2026",
+                "order": 20261
+              }
+            ],
+            "currentTermId": "2026-1"
+          }
+        },
+        {
+          "method": "refreshCaptcha",
+          "input": {},
+          "expect": {
+            "imageBase64": "AQID",
+            "contentType": "image/jpeg",
+            "prompt": "请输入图中的验证码"
+          }
+        },
+        {
+          "method": "profile",
+          "input": {},
+          "expect": {
+            "loginId": "synthetic-01",
+            "name": "合成学生"
+          }
+        },
+        {
+          "method": "terms",
+          "input": {},
+          "expect": {
+            "terms": [
+              {
+                "id": "2026-1",
+                "name": "示例2026-2027学年第1学期",
+                "year": "2026",
+                "order": 20261
+              }
+            ],
+            "currentTermId": "2026-1"
+          }
+        },
+        {
+          "method": "schedule",
+          "input": {
+            "term": {
+              "id": "2026-1",
+              "name": "示例2026-2027学年第1学期",
+              "year": "2026"
+            }
+          },
+          "expect": {
+            "empty": false,
+            "termName": "示例2026-2027学年第1学期",
+            "student": {
+              "loginId": "synthetic-01",
+              "name": "合成学生"
+            },
+            "courses": [
+              {
+                "code": "CS201",
+                "name": "合成数据结构",
+                "sectionId": "CS201-合成教师甲",
+                "teacher": "合成教师甲",
+                "meetings": [
+                  {
+                    "weekday": 1,
+                    "periodStart": 1,
+                    "periodEnd": 2,
+                    "weeks": [
+                      1,
+                      2,
+                      3,
+                      4
+                    ],
+                    "place": "理科楼202"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "method": "grades",
+          "input": {
+            "term": {
+              "id": "2026-1",
+              "name": "示例2026-2027学年第1学期",
+              "year": "2026"
+            }
+          },
+          "expect": {
+            "effective": {
+              "empty": false,
+              "header": {
+                "loginId": "synthetic-01",
+                "name": "合成学生",
+                "termId": "2026-1",
+                "termName": "示例2026-2027学年第1学期"
+              },
+              "courses": [
+                {
+                  "code": "CS201",
+                  "name": "合成数据结构",
+                  "credit": 3.5,
+                  "score": 95,
+                  "gradePoint": 4.5,
+                  "usualScore": 96,
+                  "midtermScore": null,
+                  "finalScore": 94,
+                  "attributes": {
+                    "课程性质": "必修",
+                    "考试性质": "考试"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://jw.example.edu/jsxsd/",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "text/html; charset=utf-8"
+            },
+            "body": "<html><body><form id=\"loginForm\" action=\"/jsxsd/xk/LoginToXk\" method=\"post\"><input type=\"hidden\" name=\"loginMethod\" value=\"LoginToXk\"/><input name=\"userAccount\"/><input type=\"password\" name=\"userPassword\"/></form><script>var scode = \"ABCDEFGH\"; var sxh = \"1212\";</script></body></html>"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://jw.example.edu/jsxsd/xk/LoginToXk",
+          "body": "loginMethod=LoginToXk&userAccount=synthetic-01&userPassword=&encoded=cA3BClDuEFdGhldGljLTAx%25%25%25c3ludGhldGljLXBhc3M%3D%25%25%25IA%3D%3D",
+          "response": {
+            "status": 302,
+            "headers": {
+              "location": "https://jw.example.edu/jsxsd/framework/xsMain.jsp",
+              "set-cookie": "JSESSIONID=qz-1; Path=/jsxsd"
+            },
+            "body": ""
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jw.example.edu/jsxsd/framework/xsMainV_new.htmlx?t1=1",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "text/html; charset=utf-8"
+            },
+            "body": "<html><body><div class=\"middletopdwxxtit\">学号：</div><div class=\"middletopdwxxcont\">synthetic-01</div><div class=\"middletopdwxxtit\">学生姓名：</div><div class=\"middletopdwxxcont\">合成学生</div></body></html>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jw.example.edu/jsxsd/xskb/xskb_list.do",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "text/html; charset=utf-8"
+            },
+            "body": "<html><body><form><select name=\"xnxq01id\"><option value=\"2026-2027-1\" selected=\"selected\">示例2026-2027学年第1学期</option></select></form><table><tr><th>节次</th><th>星期一</th><th>星期二</th></tr><tr><td>第一二节</td><td><div class=\"kbcontent\">[CS201]合成数据结构<br/><font title=\"老师\">合成教师甲</font><br/><font title=\"周次(节次)\">1-4(周)[01-02节]</font><br/><font title=\"教室\">理科楼202</font></div></td><td>&nbsp;</td></tr></table></body></html>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jw.example.edu/jsxsd/kscj/cjcx_frm",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "text/html; charset=utf-8"
+            },
+            "body": "<html><body><div>成绩查询框架</div></body></html>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jw.example.edu/jsxsd/verifycode.servlet?t=1790000000000",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "image/jpeg"
+            },
+            "bodyBase64": "AQID"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jw.example.edu/jsxsd/framework/xsMainV_new.htmlx?t1=1",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "text/html; charset=utf-8"
+            },
+            "body": "<html><body><div class=\"middletopdwxxtit\">学号：</div><div class=\"middletopdwxxcont\">synthetic-01</div><div class=\"middletopdwxxtit\">学生姓名：</div><div class=\"middletopdwxxcont\">合成学生</div></body></html>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jw.example.edu/jsxsd/xskb/xskb_list.do",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "text/html; charset=utf-8"
+            },
+            "body": "<html><body><form><select name=\"xnxq01id\"><option value=\"2026-2027-1\" selected=\"selected\">示例2026-2027学年第1学期</option></select></form><table><tr><th>节次</th><th>星期一</th><th>星期二</th></tr><tr><td>第一二节</td><td><div class=\"kbcontent\">[CS201]合成数据结构<br/><font title=\"老师\">合成教师甲</font><br/><font title=\"周次(节次)\">1-4(周)[01-02节]</font><br/><font title=\"教室\">理科楼202</font></div></td><td>&nbsp;</td></tr></table></body></html>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jw.example.edu/jsxsd/kscj/cjcx_frm",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "text/html; charset=utf-8"
+            },
+            "body": "<html><body><div>成绩查询框架</div></body></html>"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://jw.example.edu/jsxsd/xskb/xskb_list.do",
+          "body": "xnxq01id=2026-2027-1&zc=",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "text/html; charset=utf-8"
+            },
+            "body": "<html><body><form><select name=\"xnxq01id\"><option value=\"2026-2027-1\" selected=\"selected\">示例2026-2027学年第1学期</option></select></form><table><tr><th>节次</th><th>星期一</th><th>星期二</th></tr><tr><td>第一二节</td><td><div class=\"kbcontent\">[CS201]合成数据结构<br/><font title=\"老师\">合成教师甲</font><br/><font title=\"周次(节次)\">1-4(周)[01-02节]</font><br/><font title=\"教室\">理科楼202</font></div></td><td>&nbsp;</td></tr></table></body></html>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jw.example.edu/jsxsd/kscj/cjcx_frm",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "text/html; charset=utf-8"
+            },
+            "body": "<html><body><div>成绩查询框架</div></body></html>"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://jw.example.edu/jsxsd/kscj/cjcx_list",
+          "body": "kksj=2026-2027-1&kcmc=&kcxz=&kcsx=&xsfs=all",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "text/html; charset=utf-8"
+            },
+            "body": "<html><body><table><tr><th>序号</th><th>开课学期</th><th>课程编号</th><th>课程名称</th><th>总成绩</th><th>学分</th><th>绩点</th><th>平时成绩</th><th>期末成绩</th><th>课程性质</th><th>考核方式</th></tr><tr><td>1</td><td>2026-2027-1</td><td>CS201</td><td>合成数据结构</td><td>95</td><td>3.5</td><td>4.5</td><td>96</td><td>94</td><td>必修</td><td>考试</td></tr></table></body></html>"
+          }
+        }
+      ]
+    },
+    {
+      "school": {
+        "name": "合成强智大学",
+        "origin": "https://jw.example.edu/jsxsd",
+        "options": {}
+      },
+      "calls": [
+        {
+          "method": "login",
+          "input": {
+            "account": "synthetic-01",
+            "password": "synthetic-pass",
+            "captcha": ""
+          },
+          "expect": {
+            "status": "captcha",
+            "captcha": {
+              "imageBase64": "AQID",
+              "contentType": "image/jpeg",
+              "prompt": "请输入图中的验证码"
+            }
+          }
+        },
+        {
+          "method": "login",
+          "input": {
+            "account": "synthetic-01",
+            "password": "synthetic-wrong",
+            "captcha": "synthetic-code"
+          },
+          "failure": "invalidCredentials"
+        },
+        {
+          "method": "login",
+          "input": {
+            "account": "synthetic-01",
+            "password": "synthetic-pass",
+            "captcha": ""
+          },
+          "expect": {
+            "status": "ok",
+            "loginId": "synthetic-01",
+            "name": "合成学生",
+            "terms": [
+              {
+                "id": "2026-1",
+                "name": "示例2026-2027学年第1学期",
+                "year": "2026",
+                "order": 20261
+              }
+            ],
+            "currentTermId": "2026-1"
+          }
+        },
+        {
+          "method": "schedule",
+          "input": {
+            "term": {
+              "id": "2026-1",
+              "name": "示例2026-2027学年第1学期",
+              "year": "2026"
+            }
+          },
+          "expect": {
+            "empty": true,
+            "courses": [],
+            "termName": "示例2026-2027学年第1学期",
+            "student": {
+              "loginId": "synthetic-01",
+              "name": "合成学生"
+            }
+          }
+        },
+        {
+          "method": "grades",
+          "input": {
+            "term": {
+              "id": "2026-1",
+              "name": "示例2026-2027学年第1学期",
+              "year": "2026"
+            }
+          },
+          "expect": {
+            "effective": {
+              "empty": true,
+              "header": {
+                "loginId": "synthetic-01",
+                "name": "合成学生",
+                "termId": "2026-1",
+                "termName": "示例2026-2027学年第1学期"
+              },
+              "courses": []
+            }
+          }
+        },
+        {
+          "method": "schedule",
+          "input": {
+            "term": {
+              "id": "2026-1",
+              "name": "示例2026-2027学年第1学期",
+              "year": "2026"
+            }
+          },
+          "failure": "sessionExpired"
+        }
+      ],
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://jw.example.edu/jsxsd/",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "text/html; charset=utf-8"
+            },
+            "body": "<html><body><form id=\"loginForm\" action=\"/jsxsd/xk/LoginToXkLdap\" method=\"post\"><input name=\"userAccount\"/><input type=\"password\" name=\"userPassword\"/><input name=\"RANDOMCODE\"/></form></body></html>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jw.example.edu/jsxsd/verifycode.servlet?t=1790000000000",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "image/jpeg"
+            },
+            "bodyBase64": "AQID"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://jw.example.edu/jsxsd/xk/LoginToXkLdap",
+          "body": "userAccount=synthetic-01&userPassword=&encoded=c3ludGhldGljLTAx%25%25%25c3ludGhldGljLXdyb25n&RANDOMCODE=synthetic-code",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "text/html; charset=utf-8"
+            },
+            "body": "<html><body><form id=\"loginForm\"><input type=\"password\" name=\"userPassword\"/></form><span id=\"showMsg\">用户名或密码错误</span></body></html>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jw.example.edu/jsxsd/",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "text/html; charset=utf-8"
+            },
+            "body": "<html><body><form id=\"loginForm\" action=\"/jsxsd/xk/LoginToXk\" method=\"post\"><input type=\"hidden\" name=\"loginMethod\" value=\"LoginToXk\"/><input name=\"userAccount\"/><input type=\"password\" name=\"userPassword\"/></form><script>var scode = \"ABCDEFGH\"; var sxh = \"1212\";</script></body></html>"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://jw.example.edu/jsxsd/xk/LoginToXk",
+          "body": "loginMethod=LoginToXk&userAccount=synthetic-01&userPassword=&encoded=cA3BClDuEFdGhldGljLTAx%25%25%25c3ludGhldGljLXBhc3M%3D%25%25%25IA%3D%3D",
+          "response": {
+            "status": 302,
+            "headers": {
+              "location": "https://jw.example.edu/jsxsd/framework/xsMain.jsp",
+              "set-cookie": "JSESSIONID=qz-1; Path=/jsxsd"
+            },
+            "body": ""
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jw.example.edu/jsxsd/framework/xsMainV_new.htmlx?t1=1",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "text/html; charset=utf-8"
+            },
+            "body": "<html><body><div class=\"middletopdwxxtit\">学号：</div><div class=\"middletopdwxxcont\">synthetic-01</div><div class=\"middletopdwxxtit\">学生姓名：</div><div class=\"middletopdwxxcont\">合成学生</div></body></html>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jw.example.edu/jsxsd/xskb/xskb_list.do",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "text/html; charset=utf-8"
+            },
+            "body": "<html><body><form><select name=\"xnxq01id\"><option value=\"2026-2027-1\" selected=\"selected\">示例2026-2027学年第1学期</option></select></form><table><tr><th>节次</th><th>星期一</th><th>星期二</th></tr><tr><td>第一二节</td><td><div class=\"kbcontent\">[CS201]合成数据结构<br/><font title=\"老师\">合成教师甲</font><br/><font title=\"周次(节次)\">1-4(周)[01-02节]</font><br/><font title=\"教室\">理科楼202</font></div></td><td>&nbsp;</td></tr></table></body></html>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jw.example.edu/jsxsd/kscj/cjcx_frm",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "text/html; charset=utf-8"
+            },
+            "body": "<html><body><div>成绩查询框架</div></body></html>"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://jw.example.edu/jsxsd/xskb/xskb_list.do",
+          "body": "xnxq01id=2026-2027-1&zc=",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "text/html; charset=utf-8"
+            },
+            "body": "<html><body><form><select name=\"xnxq01id\"><option value=\"2026-2027-1\" selected=\"selected\">示例2026-2027学年第1学期</option></select></form><table><tr><th>节次</th><th>星期一</th><th>星期二</th></tr><tr><td>第一二节</td><td>&nbsp;</td><td>&nbsp;</td></tr></table></body></html>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jw.example.edu/jsxsd/kscj/cjcx_frm",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "text/html; charset=utf-8"
+            },
+            "body": "<html><body><div class='qzTable'>新版成绩查询</div></body></html>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jw.example.edu/jsxsd/kscj/cjcx_list?kksj=2026-2027-1&kcmc=&kcxz=&kcsx=&xsfs=all&pageNum=1&pageSize=200",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\"data\":[]}"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://jw.example.edu/jsxsd/xskb/xskb_list.do",
+          "body": "xnxq01id=2026-2027-1&zc=",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "text/html; charset=utf-8"
+            },
+            "body": "<html><body><form id=\"loginForm\" action=\"/jsxsd/xk/LoginToXk\" method=\"post\"><input type=\"hidden\" name=\"loginMethod\" value=\"LoginToXk\"/><input name=\"userAccount\"/><input type=\"password\" name=\"userPassword\"/></form><script>var scode = \"ABCDEFGH\"; var sxh = \"1212\";</script></body></html>"
+          }
+        }
+      ]
+    }
+  ]
+}

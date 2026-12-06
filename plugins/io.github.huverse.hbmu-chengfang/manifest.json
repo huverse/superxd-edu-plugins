@@ -1,0 +1,117 @@
+{
+  "id": "io.github.huverse.hbmu-chengfang",
+  "name": "湖北医药学院乘方教务适配",
+  "description": "湖北医药学院乘方教务系统只读适配，支持统一身份认证（CAS AES-ECB）账号密码直登、学期列表、个人课表与课程成绩查询。",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "kind": "script",
+  "minAppBuild": 51,
+  "system": "chengfang",
+  "systemName": "乘方教务",
+  "capabilities": [
+    "password",
+    "profile",
+    "terms",
+    "schedule",
+    "grades"
+  ],
+  "schools": [
+    {
+      "id": "hbmu",
+      "name": "湖北医药学院",
+      "aliases": [
+        "湖医药"
+      ],
+      "origin": "https://jw.hbmu.edu.cn",
+      "options": {}
+    }
+  ],
+  "customAddress": false,
+  "addressExample": "https://jw.hbmu.edu.cn",
+  "network": [
+    {
+      "origin": "https://sso.hbmu.edu.cn",
+      "pathPrefix": "/cas/login",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "purposes": [
+        "auth"
+      ]
+    },
+    {
+      "origin": "$school",
+      "pathPrefix": "/new/ssoLogin",
+      "methods": [
+        "GET"
+      ],
+      "purposes": [
+        "auth"
+      ]
+    },
+    {
+      "origin": "$school",
+      "pathPrefix": "/login!welcome.action",
+      "methods": [
+        "GET"
+      ],
+      "purposes": [
+        "auth"
+      ]
+    },
+    {
+      "origin": "$school",
+      "pathPrefix": "/xsgrkbcx!getXsgrbkList.action",
+      "methods": [
+        "GET"
+      ],
+      "purposes": [
+        "auth",
+        "query"
+      ]
+    },
+    {
+      "origin": "$school",
+      "pathPrefix": "/xsgrkbcx!getKbRq.action",
+      "methods": [
+        "GET"
+      ],
+      "purposes": [
+        "query"
+      ]
+    },
+    {
+      "origin": "$school",
+      "pathPrefix": "/xskccjxx!getDataList.action",
+      "methods": [
+        "POST"
+      ],
+      "purposes": [
+        "auth",
+        "query"
+      ]
+    },
+    {
+      "origin": "$school",
+      "pathPrefix": "/xsksap!getDataList.action",
+      "methods": [
+        "POST"
+      ],
+      "purposes": [
+        "auth",
+        "query"
+      ]
+    }
+  ],
+  "pacing": [],
+  "license": "GPL-3.0-only",
+  "repository": "https://github.com/huverse/superxd-edu-plugins",
+  "maintainers": [
+    {
+      "name": "huverse"
+    }
+  ],
+  "verified": "基于参考协议与合成样本自检，待本校同学实测",
+  "changelog": "1.0.0：首次发布湖北医药学院乘方教务只读适配（CAS 统一认证直登、学期、课表、成绩）。"
+}

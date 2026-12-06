@@ -1,4 +1,9 @@
 # 教务系统差异
 
-- 青果 Kingo 登录会取临时 DES 参数，验证码需要续交，部分页面没有内嵌会话号时读 JSESSIONID。课表与成绩数据页共用配额，成绩优先走导出接口。这些有主仓库合成对拍与已记录的单校验证，参考 edu_plugins/kingo。
-- 正方、强智、URP、EAMS 等其他系统未实测。模板的 JSON API 是合成协议。
+- **青果 Kingo（内置适配）**：登录会取临时 DES 参数，验证码需要续交，部分页面没有内嵌会话号时读 `JSESSIONID`。课表与成绩数据页共用配额，成绩优先走导出接口。这些有主仓库合成对拍与已记录的单校验证，参考主仓库 `edu_plugins/kingo`。
+- **新正方 jwglxt（`io.github.huverse.zf`）**：登录页带 `#csrftoken` 与 `#mmsfjm` 开关，开启加密时拉取 `login_getPublicKey.html` 做 RSA PKCS#1 v1.5 加密，必要时续交 `/kaptcha` 图片验证码；学期兼容单下拉与 `xnm`/`xqm`（`3`/`12`/`16`）双下拉；课表兼容 `N253508`（`cxXsKb`）与 `N2151`（`cxXsgrkb`），作息按校区 `xqh_id` 拉取 `cxRjc`。协议整理参考公开项目 `znjhahaha/zhengfang-apk`（GPL-3.0），当前基于合成样本自检，待各校同学实测。
+- **新强智 jsxsd（`io.github.huverse.qz`）**：登录兼容页面内联 `scode`/`sxh` 置换编码、`flag=sess` 动态置换码与 `conwork.js` 的 UTF-16 Base64 `encodeInp` 编码（`/xk/LoginToXk`、`/xk/LoginToXkLdap`、`/Logon.do`）及 `/verifycode.servlet` 验证码；课表解析 HTML 网格（含多教学班与分段节次），成绩兼容经典 HTML 表格与新版 `qzTable` JSON（仅透传教务给出的总平均绩点与学分，不自行汇总）。协议整理参考 `znjhahaha/zhengfang-apk` 及海南大学公开适配（GPL-3.0-only），待各校同学实测。
+- **旧强智 jsxsd（`io.github.huverse.qz-old`）**：入口常经首页跳入 `/xk/LoginToXk` 并外链 `/js/conwork.js`，支持 `flag=sess` 与 `encodeInp` 双模式；身份页可能嵌在 `/framework/xsMain.jsp` 的 `xsMain_new.jsp` 子框架内，课表与成绩均为 HTML 表格。协议整理参考 `znjhahaha/zhengfang-apk`（GPL-3.0-only），待各校同学实测。
+- **乘方教务（`io.github.huverse.hbmu-chengfang`，湖北医药学院）**：经学校 CAS 统一身份认证（16 字节密钥 AES-128-ECB PKCS#7 大写十六进制）换取 `ticket` 进入 `/new/ssoLogin`，身份按成绩行、考试行与课表页隐藏域三级回退核验；学期与周次下拉取自 `/xsgrkbcx!getXsgrbkList.action`，课表按周拉取 `getKbRq.action` 聚合，成绩走 EasyUI `xskccjxx!getDataList.action`。移植参考社区公开插件 `cn.edu.hbmu.chengfang`（GPL-3.0-only），改用宿主 `sxd.crypto.cipher`，待本校同学实测。
+- **超星综合教务（`io.github.huverse.cqcvc-chaoxing`，重庆城市职业学院）**：登录使用平台固定 SPKI 公钥对密码做 RSA 加密提交 `/admin/login`（容忍落地页 5xx 后经 `listV2` / `getXqList` 核验会话）；课表结合 `getXsdSykb` 网格与 `sdpkkbList` 按教室贴合断周周次并合并连续节次；作息优先读校区绑定的 `getZclistByXnxq`，缺失时回退已核对的 10 节次时间表；成绩透传 `getXspjxfjd` 官方平均绩点。移植自 `roxyyn0304` 开源插件 `local.cqcvc`（MIT），待本校同学实测。
+- **URP、树维 EAMS、金智等其他系统**：尚未上架，欢迎按[教程](tutorial.md)投稿。模板 `template/` 的 JSON API 仅用于教学与离线自检。

@@ -1,0 +1,123 @@
+{
+  "id": "io.github.huverse.zf",
+  "name": "新正方教务适配",
+  "description": "面向新版正方教学管理信息服务平台（jwglxt）的通用只读适配，支持账号密码与验证码登录、学期、个人课表、作息时间与成绩查询，支持同系统高校自填地址。",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "kind": "script",
+  "minAppBuild": 51,
+  "system": "zf",
+  "systemName": "新正方教务",
+  "capabilities": [
+    "password",
+    "captcha",
+    "profile",
+    "terms",
+    "schedule",
+    "bells",
+    "grades"
+  ],
+  "schools": [
+    {
+      "id": "xtu",
+      "name": "湘潭大学",
+      "aliases": [
+        "湘大",
+        "xtdx"
+      ],
+      "origin": "https://jw.xtu.edu.cn/jwglxt",
+      "options": {}
+    },
+    {
+      "id": "cucn",
+      "name": "南京传媒学院",
+      "aliases": [
+        "南传"
+      ],
+      "origin": "https://jw.cucn.edu.cn/jwglxt",
+      "options": {
+        "scheduleGnmkdm": "N2151"
+      }
+    },
+    {
+      "id": "huel",
+      "name": "河南财经政法大学",
+      "aliases": [
+        "河财",
+        "hncjzfdx"
+      ],
+      "origin": "https://xk.huel.edu.cn/jwglxt",
+      "options": {}
+    },
+    {
+      "id": "hnnu",
+      "name": "淮南师范学院",
+      "aliases": [
+        "淮师",
+        "hnsfxy"
+      ],
+      "origin": "https://jwgl.hnnu.edu.cn/jwglxt",
+      "options": {
+        "scheduleGnmkdm": "N2151"
+      }
+    }
+  ],
+  "customAddress": true,
+  "addressExample": "https://jw.example.edu/jwglxt",
+  "network": [
+    {
+      "origin": "$school",
+      "pathPrefix": "/xtgl/",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "purposes": [
+        "auth",
+        "query"
+      ]
+    },
+    {
+      "origin": "$school",
+      "pathPrefix": "/kaptcha",
+      "methods": [
+        "GET"
+      ],
+      "purposes": [
+        "auth"
+      ]
+    },
+    {
+      "origin": "$school",
+      "pathPrefix": "/kbcx/",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "purposes": [
+        "query"
+      ]
+    },
+    {
+      "origin": "$school",
+      "pathPrefix": "/cjcx/",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "purposes": [
+        "query"
+      ]
+    }
+  ],
+  "pacing": [],
+  "license": "GPL-3.0-only",
+  "repository": "https://github.com/huverse/superxd-edu-plugins",
+  "maintainers": [
+    {
+      "name": "huverse"
+    }
+  ],
+  "verified": "基于参考协议与合成样本自检，待本校同学实测",
+  "changelog": "1.0.0：首次发布新正方（jwglxt）通用只读适配，收录湘潭大学、南京传媒学院、河南财经政法大学、淮南师范学院直登入口。"
+}
