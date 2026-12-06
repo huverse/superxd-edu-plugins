@@ -1,0 +1,79 @@
+{
+  "id": "io.github.huverse.cqcvc-chaoxing",
+  "name": "重庆城市职业学院超星教务适配",
+  "description": "重庆城市职业学院超星综合教学管理系统只读适配，移植自社区开源插件（MIT），支持账号密码（RSA）直登、学期、周课表、动态作息表与课程成绩及绩点查询。",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "kind": "script",
+  "minAppBuild": 51,
+  "system": "chaoxing_edu",
+  "systemName": "超星教务",
+  "capabilities": [
+    "password",
+    "profile",
+    "terms",
+    "schedule",
+    "bells",
+    "grades"
+  ],
+  "schools": [
+    {
+      "id": "cqcvc",
+      "name": "重庆城市职业学院",
+      "aliases": [
+        "重城职"
+      ],
+      "origin": "https://jw.cqcvc.edu.cn",
+      "options": {}
+    }
+  ],
+  "customAddress": false,
+  "addressExample": "https://jw.cqcvc.edu.cn",
+  "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+  "network": [
+    {
+      "origin": "$school",
+      "pathPrefix": "/admin/login",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "purposes": [
+        "auth"
+      ]
+    },
+    {
+      "origin": "$school",
+      "pathPrefix": "/admin",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "purposes": [
+        "auth",
+        "query"
+      ]
+    },
+    {
+      "origin": "$school",
+      "pathPrefix": "/frontend",
+      "methods": [
+        "GET"
+      ],
+      "purposes": [
+        "auth",
+        "query"
+      ]
+    }
+  ],
+  "pacing": [],
+  "license": "MIT",
+  "repository": "https://github.com/huverse/superxd-edu-plugins",
+  "maintainers": [
+    {
+      "name": "huverse"
+    }
+  ],
+  "verified": "基于参考协议与合成样本自检，待本校同学实测",
+  "changelog": "1.0.0：首次发布重庆城市职业学院超星综合教务只读适配（RSA 登录、学期、断周课表、校区动态作息、成绩与官方平均绩点）。"
+}

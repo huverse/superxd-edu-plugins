@@ -1,0 +1,634 @@
+{
+  "format": 1,
+  "scenarios": [
+    {
+      "school": {
+        "name": "重庆城市职业学院合成样本",
+        "origin": "https://jw.cqcvc.edu.cn",
+        "options": {}
+      },
+      "calls": [
+        {
+          "method": "login",
+          "input": {
+            "account": "synthetic-01",
+            "password": "synthetic-pass",
+            "captcha": ""
+          },
+          "expect": {
+            "status": "ok",
+            "loginId": "synthetic-01",
+            "name": "合成学生",
+            "terms": [
+              {
+                "id": "2026-1",
+                "name": "示例2026-2027学年第1学期",
+                "year": "2026",
+                "order": 20261
+              }
+            ],
+            "currentTermId": "2026-1"
+          }
+        },
+        {
+          "method": "profile",
+          "input": {},
+          "expect": {
+            "loginId": "synthetic-01",
+            "name": "合成学生"
+          }
+        },
+        {
+          "method": "terms",
+          "input": {},
+          "expect": {
+            "terms": [
+              {
+                "id": "2026-1",
+                "name": "示例2026-2027学年第1学期",
+                "year": "2026",
+                "order": 20261
+              }
+            ],
+            "currentTermId": "2026-1"
+          }
+        },
+        {
+          "method": "schedule",
+          "input": {
+            "term": {
+              "id": "2026-1",
+              "name": "示例2026-2027学年第1学期",
+              "year": "2026"
+            }
+          },
+          "expect": {
+            "empty": false,
+            "termName": "示例2026-2027学年第1学期",
+            "student": {
+              "loginId": "synthetic-01",
+              "name": "合成学生"
+            },
+            "courses": [
+              {
+                "code": "合成高等数学",
+                "name": "合成高等数学",
+                "sectionId": "合成高等数学-合成教师甲",
+                "teacher": "合成教师甲",
+                "meetings": [
+                  {
+                    "weekday": 4,
+                    "periodStart": 1,
+                    "periodEnd": 2,
+                    "weeks": [
+                      15,
+                      16
+                    ],
+                    "place": "文华楼125"
+                  },
+                  {
+                    "weekday": 4,
+                    "periodStart": 1,
+                    "periodEnd": 2,
+                    "weeks": [
+                      4,
+                      5
+                    ],
+                    "place": "文华楼521"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "method": "bells",
+          "input": {
+            "term": {
+              "id": "2026-1",
+              "name": "示例2026-2027学年第1学期",
+              "year": "2026"
+            }
+          },
+          "expect": {
+            "empty": false,
+            "termName": "示例2026-2027学年第1学期",
+            "periods": [
+              {
+                "period": 1,
+                "dayPart": "morning",
+                "start": "08:20",
+                "end": "09:05"
+              },
+              {
+                "period": 5,
+                "dayPart": "afternoon",
+                "start": "14:00",
+                "end": "14:45"
+              }
+            ]
+          }
+        },
+        {
+          "method": "grades",
+          "input": {
+            "term": {
+              "id": "2026-1",
+              "name": "示例2026-2027学年第1学期",
+              "year": "2026"
+            }
+          },
+          "expect": {
+            "effective": {
+              "empty": false,
+              "header": {
+                "loginId": "synthetic-01",
+                "name": "合成学生",
+                "termId": "2026-1",
+                "termName": "示例2026-2027学年第1学期"
+              },
+              "summaries": [
+                {
+                  "category": "合计",
+                  "gpa": 4.3
+                }
+              ],
+              "courses": [
+                {
+                  "code": "CX101",
+                  "name": "合成高等数学",
+                  "credit": 4,
+                  "score": 93,
+                  "gradePoint": 4.3,
+                  "earnedCredit": 4,
+                  "attributes": {
+                    "课程性质": "公共必修课",
+                    "开课学院": "通识学院"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://jw.cqcvc.edu.cn/admin/login",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "text/html"
+            },
+            "body": "<html>登录</html>"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://jw.cqcvc.edu.cn/admin/login",
+          "body": "username=synthetic-01&password=p1l4Z7Ppt%2Bw02xP5fF7ol5nufanhdN7r9RXYzR6zv85YhmqokkVS9szGIe21ymVEWNNQoQh7i1xcSduPxr%2FFkTGCxupoL2bZWuBjuRN8%2FtULCzKswlu%2BSUOf5%2F7XjmdyMtVNA6g2zg7NXqIxbZP5F5lZdvwuW%2FsXB8qIs9hP4tI%3D&jcaptchaCode=&rememberMe=1",
+          "response": {
+            "status": 302,
+            "headers": {
+              "location": "https://jw.cqcvc.edu.cn/admin",
+              "set-cookie": "JSESSIONID=cq-1; Path=/"
+            },
+            "body": ""
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://jw.cqcvc.edu.cn/admin/xsd/xk/listV2",
+          "body": "{}",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\"ret\": 0, \"data\": {\"xsxh\": \"synthetic-01\", \"xsxm\": \"合成学生\", \"xkxnxq\": \"2026-2027-1\"}}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jw.cqcvc.edu.cn/admin/xsd/xsdcjcx/qbcjcx",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "text/html; charset=utf-8"
+            },
+            "body": "<html><body><select id=\"startXnxq\"><option value=\"2026-2027-1\">示例2026-2027学年第1学期</option></select></body></html>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jw.cqcvc.edu.cn/admin/xsd/xsdcjcx/getCurrentXnxq",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\"ret\": 0, \"data\": \"2026-2027-1\"}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jw.cqcvc.edu.cn/admin/xsd/xsdcjcx/getCurrentXnxq",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\"ret\": 0, \"data\": \"2026-2027-1\"}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jw.cqcvc.edu.cn/admin/xsd/xsdcjcx/qbcjcx",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "text/html; charset=utf-8"
+            },
+            "body": "<html><body><select id=\"startXnxq\"><option value=\"2026-2027-1\">示例2026-2027学年第1学期</option></select></body></html>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jw.cqcvc.edu.cn/admin/xsd/xsdcjcx/getCurrentXnxq",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\"ret\": 0, \"data\": \"2026-2027-1\"}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jw.cqcvc.edu.cn/admin/getCurrentPkZc",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\"ret\": 0, \"data\": [1, 2, 3, 4, 16, 18]}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jw.cqcvc.edu.cn/admin/pkgl/xskb/queryKbForXsd?xnxq=2026-2027-1&zxzc=&zdzc=&xskbxslx=0",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "text/html; charset=utf-8"
+            },
+            "body": "<html><body><input type=\"hidden\" id=\"xhid\" value=\"xh-syn\"/><input type=\"hidden\" id=\"xqdm\" value=\"00001\"/></body></html>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jw.cqcvc.edu.cn/admin/pkgl/xskb/sdpkkbList?xnxq=2026-2027-1&xhid=xh-syn&xqdm=00001&zdzc=&zxzc=&xskbxslx=0",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\"ret\": 0, \"data\": [{\"xingqi\": 4, \"djc\": 1, \"skcd\": 2, \"kcmc\": \"合成高等数学\", \"croommc\": \"文华楼125\", \"zcstr\": \"15-16周\"}, {\"xingqi\": 4, \"djc\": 1, \"skcd\": 2, \"kcmc\": \"合成高等数学\", \"croommc\": \"文华楼521\", \"zcstr\": \"4-5周\"}]}"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\"ret\": 0, \"data\": {\"jcKcxx\": [{\"jc\": 1, \"kbxx\": [{\"yzxq\": 4, \"kcxx\": [{\"kcmc\": \"合成高等数学\", \"teacher\": \"合成教师甲\", \"classroom\": \"文华楼125\"}, {\"kcmc\": \"合成高等数学\", \"teacher\": \"合成教师甲\", \"classroom\": \"文华楼521\"}]}]}, {\"jc\": 2, \"kbxx\": [{\"yzxq\": 4, \"kcxx\": [{\"kcmc\": \"合成高等数学\", \"teacher\": \"合成教师甲\", \"classroom\": \"文华楼125\"}, {\"kcmc\": \"合成高等数学\", \"teacher\": \"合成教师甲\", \"classroom\": \"文华楼521\"}]}]}]}}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jw.cqcvc.edu.cn/admin/api/getZclistByXnxq?xnxq=2026-2027-1&role=&userId=&xqid=00001",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\"ret\": 0, \"data\": {\"jcsjszList\": [{\"jc\": \"1\", \"kssj\": \"8:20\", \"jssj\": \"9:05\"}, {\"jc\": \"5\", \"kssj\": \"14:00\", \"jssj\": \"14:45\"}]}}"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://jw.cqcvc.edu.cn/admin/xsd/xsdcjcx/xsdQueryXscjList?fxbz=0&gridtype=jqgrid",
+          "body": "page.pn=1&page.size=200&startXnxq=2026-2027-1&endXnxq=2026-2027-1&sort=xnxq&order=desc",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\"ret\": 0, \"totalPages\": 1, \"results\": [{\"id\": \"G1\", \"kch\": \"CX101\", \"kcmc\": \"合成高等数学\", \"xnxq\": \"2026-2027-1\", \"xf\": \"4\", \"zhcj\": \"93\", \"jd\": \"4.3\", \"hdxf\": \"4\", \"kcxz\": \"01\", \"kkyxmc\": \"通识学院\"}]}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jw.cqcvc.edu.cn/admin/xsd/xsdzgcjcx/getXspjxfjd",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\"ret\": 0, \"data\": \"4.30\"}"
+          }
+        }
+      ]
+    },
+    {
+      "school": {
+        "name": "重庆城市职业学院合成样本",
+        "origin": "https://jw.cqcvc.edu.cn",
+        "options": {}
+      },
+      "calls": [
+        {
+          "method": "login",
+          "input": {
+            "account": "synthetic-01",
+            "password": "synthetic-wrong",
+            "captcha": ""
+          },
+          "failure": "invalidCredentials"
+        },
+        {
+          "method": "login",
+          "input": {
+            "account": "synthetic-01",
+            "password": "synthetic-pass",
+            "captcha": ""
+          },
+          "failure": "notAvailable"
+        },
+        {
+          "method": "login",
+          "input": {
+            "account": "synthetic-01",
+            "password": "synthetic-pass",
+            "captcha": ""
+          },
+          "expect": {
+            "status": "ok",
+            "loginId": "synthetic-01",
+            "name": "合成学生",
+            "terms": [
+              {
+                "id": "2026-1",
+                "name": "示例2026-2027学年第1学期",
+                "year": "2026",
+                "order": 20261
+              }
+            ],
+            "currentTermId": "2026-1"
+          }
+        },
+        {
+          "method": "schedule",
+          "input": {
+            "term": {
+              "id": "2026-1",
+              "name": "示例2026-2027学年第1学期",
+              "year": "2026"
+            }
+          },
+          "expect": {
+            "empty": true,
+            "courses": [],
+            "termName": "示例2026-2027学年第1学期",
+            "student": {
+              "loginId": "synthetic-01",
+              "name": "合成学生"
+            }
+          }
+        },
+        {
+          "method": "grades",
+          "input": {
+            "term": {
+              "id": "2026-1",
+              "name": "示例2026-2027学年第1学期",
+              "year": "2026"
+            }
+          },
+          "expect": {
+            "effective": {
+              "empty": true,
+              "header": {
+                "loginId": "synthetic-01",
+                "name": "合成学生",
+                "termId": "2026-1",
+                "termName": "示例2026-2027学年第1学期"
+              },
+              "courses": []
+            }
+          }
+        },
+        {
+          "method": "profile",
+          "input": {},
+          "failure": "sessionExpired"
+        }
+      ],
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://jw.cqcvc.edu.cn/admin/login",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "text/html"
+            },
+            "body": "<html>登录</html>"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://jw.cqcvc.edu.cn/admin/login",
+          "body": "username=synthetic-01&password=KV7092JvnPzDVUnXo8LWlFsayv2C2P7DF1z0M9UlxiGjb%2FZ7oSo6e%2FfD7Id1m8%2FfpUqLDcAzu3kDFf9HLUfTsEqHlOKJzWT%2FP7bQj3KfdaVoxC0W4ONmyqSw49zlNPpOmoGumJkZBai9vSmmXJ2UW6PSpF1okelwpTOdrvXypec%3D&jcaptchaCode=&rememberMe=1",
+          "response": {
+            "status": 302,
+            "headers": {
+              "location": "https://jw.cqcvc.edu.cn/admin/login"
+            },
+            "body": ""
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jw.cqcvc.edu.cn/admin/login",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "text/html"
+            },
+            "body": "<html>登录</html>"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://jw.cqcvc.edu.cn/admin/login",
+          "body": "username=synthetic-01&password=p1l4Z7Ppt%2Bw02xP5fF7ol5nufanhdN7r9RXYzR6zv85YhmqokkVS9szGIe21ymVEWNNQoQh7i1xcSduPxr%2FFkTGCxupoL2bZWuBjuRN8%2FtULCzKswlu%2BSUOf5%2F7XjmdyMtVNA6g2zg7NXqIxbZP5F5lZdvwuW%2FsXB8qIs9hP4tI%3D&jcaptchaCode=&rememberMe=1",
+          "response": {
+            "status": 403,
+            "headers": {},
+            "body": "Forbidden"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jw.cqcvc.edu.cn/admin/login",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "text/html"
+            },
+            "body": "<html>登录</html>"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://jw.cqcvc.edu.cn/admin/login",
+          "body": "username=synthetic-01&password=p1l4Z7Ppt%2Bw02xP5fF7ol5nufanhdN7r9RXYzR6zv85YhmqokkVS9szGIe21ymVEWNNQoQh7i1xcSduPxr%2FFkTGCxupoL2bZWuBjuRN8%2FtULCzKswlu%2BSUOf5%2F7XjmdyMtVNA6g2zg7NXqIxbZP5F5lZdvwuW%2FsXB8qIs9hP4tI%3D&jcaptchaCode=&rememberMe=1",
+          "response": {
+            "status": 502,
+            "headers": {
+              "set-cookie": "JSESSIONID=cq-2; Path=/"
+            },
+            "body": "Bad Gateway"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://jw.cqcvc.edu.cn/admin/xsd/xk/listV2",
+          "body": "{}",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\"ret\": 0, \"data\": {\"xsxh\": \"synthetic-01\", \"xsxm\": \"合成学生\", \"xkxnxq\": \"2026-2027-1\"}}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jw.cqcvc.edu.cn/admin/xsd/xsdcjcx/qbcjcx",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "text/html; charset=utf-8"
+            },
+            "body": "<html><body><select id=\"startXnxq\"><option value=\"2026-2027-1\">示例2026-2027学年第1学期</option></select></body></html>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jw.cqcvc.edu.cn/admin/xsd/xsdcjcx/getCurrentXnxq",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\"ret\": 0, \"data\": \"2026-2027-1\"}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jw.cqcvc.edu.cn/admin/getCurrentPkZc",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\"ret\": 0, \"data\": [1, 2, 3, 4, 16, 18]}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jw.cqcvc.edu.cn/admin/pkgl/xskb/queryKbForXsd?xnxq=2026-2027-1&zxzc=&zdzc=&xskbxslx=0",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "text/html; charset=utf-8"
+            },
+            "body": "<html></html>"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\"ret\":0,\"data\":{\"jcKcxx\":[]}}"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://jw.cqcvc.edu.cn/admin/xsd/xsdcjcx/xsdQueryXscjList?fxbz=0&gridtype=jqgrid",
+          "body": "page.pn=1&page.size=200&startXnxq=2026-2027-1&endXnxq=2026-2027-1&sort=xnxq&order=desc",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\"ret\":0,\"totalPages\":0,\"results\":[]}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jw.cqcvc.edu.cn/admin/xsd/xsdzgcjcx/getXspjxfjd",
+          "body": "",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "application/json"
+            },
+            "body": "{\"ret\":0,\"data\":\"\"}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://jw.cqcvc.edu.cn/admin/xsd/xsdcjcx/getCurrentXnxq",
+          "body": "",
+          "response": {
+            "status": 302,
+            "headers": {
+              "location": "https://jw.cqcvc.edu.cn/admin/login"
+            },
+            "body": ""
+          }
+        }
+      ]
+    }
+  ]
+}

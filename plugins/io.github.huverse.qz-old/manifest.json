@@ -1,0 +1,156 @@
+{
+  "id": "io.github.huverse.qz-old",
+  "name": "旧强智教务适配",
+  "description": "面向经典强智教务系统（jsxsd / *_jsxsd）的通用只读适配，兼容会话置换码与 Base64 编码直登、图片验证码、学期、个人课表与成绩查询，支持同系统高校自填地址。",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "kind": "script",
+  "minAppBuild": 51,
+  "system": "qz_old",
+  "systemName": "旧强智教务",
+  "capabilities": [
+    "password",
+    "captcha",
+    "profile",
+    "terms",
+    "schedule",
+    "grades"
+  ],
+  "schools": [
+    {
+      "id": "sanyau",
+      "name": "三亚学院",
+      "aliases": [],
+      "origin": "https://jwxt.sanyau.edu.cn/syxy_jsxsd",
+      "options": {}
+    },
+    {
+      "id": "gzstzyxy",
+      "name": "广州松田职业学院",
+      "aliases": [
+        "松田职院",
+        "gzstzyxy"
+      ],
+      "origin": "https://jw.educationgroup.cn/gzstzyxy_jsxsd",
+      "options": {}
+    },
+    {
+      "id": "cqcst",
+      "name": "重庆城市科技学院",
+      "aliases": [
+        "重城科"
+      ],
+      "origin": "http://jw.cqcst.edu.cn/cqdxcskjxy_jsxsd",
+      "options": {}
+    },
+    {
+      "id": "csmu",
+      "name": "长沙医学院",
+      "aliases": [
+        "长医",
+        "csyxy"
+      ],
+      "origin": "http://oa.csmu.edu.cn:8099/jsxsd",
+      "options": {}
+    }
+  ],
+  "customAddress": true,
+  "addressExample": "https://jw.example.edu/jsxsd",
+  "network": [
+    {
+      "origin": "$school",
+      "pathPrefix": "/",
+      "methods": [
+        "GET"
+      ],
+      "purposes": [
+        "auth"
+      ]
+    },
+    {
+      "origin": "$school",
+      "pathPrefix": "/xk/",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "purposes": [
+        "auth"
+      ]
+    },
+    {
+      "origin": "$school",
+      "pathPrefix": "/Logon.do",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "purposes": [
+        "auth"
+      ]
+    },
+    {
+      "origin": "$school",
+      "pathPrefix": "/verifycode.servlet",
+      "methods": [
+        "GET"
+      ],
+      "purposes": [
+        "auth"
+      ]
+    },
+    {
+      "origin": "$school",
+      "pathPrefix": "/js/",
+      "methods": [
+        "GET"
+      ],
+      "purposes": [
+        "auth"
+      ]
+    },
+    {
+      "origin": "$school",
+      "pathPrefix": "/framework/",
+      "methods": [
+        "GET"
+      ],
+      "purposes": [
+        "auth",
+        "query"
+      ]
+    },
+    {
+      "origin": "$school",
+      "pathPrefix": "/xskb/",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "purposes": [
+        "query"
+      ]
+    },
+    {
+      "origin": "$school",
+      "pathPrefix": "/kscj/",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "purposes": [
+        "query"
+      ]
+    }
+  ],
+  "pacing": [],
+  "license": "GPL-3.0-only",
+  "repository": "https://github.com/huverse/superxd-edu-plugins",
+  "maintainers": [
+    {
+      "name": "huverse"
+    }
+  ],
+  "verified": "基于参考协议与合成样本自检，待本校同学实测",
+  "changelog": "1.0.0：首次发布旧强智（qz_old）通用只读适配，收录三亚学院、广州松田职业学院、重庆城市科技学院、长沙医学院直登入口。"
+}

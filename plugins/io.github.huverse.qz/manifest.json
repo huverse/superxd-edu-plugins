@@ -1,0 +1,128 @@
+{
+  "id": "io.github.huverse.qz",
+  "name": "新强智教务适配",
+  "description": "面向新版强智科技教务一体化系统（jsxsd）的通用只读适配，支持账号密码与验证码登录、学期、个人课表与课程成绩查询，支持同系统高校自填地址。",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "kind": "script",
+  "minAppBuild": 51,
+  "system": "qz",
+  "systemName": "新强智教务",
+  "capabilities": [
+    "password",
+    "captcha",
+    "profile",
+    "terms",
+    "schedule",
+    "grades"
+  ],
+  "schools": [
+    {
+      "id": "sdau",
+      "name": "山东农业大学",
+      "aliases": [
+        "山农"
+      ],
+      "origin": "https://jw.sdau.edu.cn",
+      "options": {}
+    },
+    {
+      "id": "hainanu",
+      "name": "海南大学",
+      "aliases": [
+        "海大"
+      ],
+      "origin": "https://jxgl.hainanu.edu.cn/jsxsd",
+      "options": {}
+    }
+  ],
+  "customAddress": true,
+  "addressExample": "https://jw.example.edu/jsxsd",
+  "network": [
+    {
+      "origin": "$school",
+      "pathPrefix": "/",
+      "methods": [
+        "GET"
+      ],
+      "purposes": [
+        "auth"
+      ]
+    },
+    {
+      "origin": "$school",
+      "pathPrefix": "/xk/",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "purposes": [
+        "auth"
+      ]
+    },
+    {
+      "origin": "$school",
+      "pathPrefix": "/Logon.do",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "purposes": [
+        "auth"
+      ]
+    },
+    {
+      "origin": "$school",
+      "pathPrefix": "/verifycode.servlet",
+      "methods": [
+        "GET"
+      ],
+      "purposes": [
+        "auth"
+      ]
+    },
+    {
+      "origin": "$school",
+      "pathPrefix": "/framework/",
+      "methods": [
+        "GET"
+      ],
+      "purposes": [
+        "auth",
+        "query"
+      ]
+    },
+    {
+      "origin": "$school",
+      "pathPrefix": "/xskb/",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "purposes": [
+        "query"
+      ]
+    },
+    {
+      "origin": "$school",
+      "pathPrefix": "/kscj/",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "purposes": [
+        "query"
+      ]
+    }
+  ],
+  "pacing": [],
+  "license": "GPL-3.0-only",
+  "repository": "https://github.com/huverse/superxd-edu-plugins",
+  "maintainers": [
+    {
+      "name": "huverse"
+    }
+  ],
+  "verified": "基于参考协议与合成样本自检，待本校同学实测",
+  "changelog": "1.0.0：首次发布新强智（jsxsd）通用只读适配，收录山东农业大学与海南大学直登入口。"
+}
